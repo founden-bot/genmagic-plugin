@@ -1,6 +1,6 @@
 # GenMagic for Cursor and Claude Code
 
-Gives your coding agent images, video clips, speech and music from 90+ AI media models (Veo, Kling, Seedance, Nano Banana,
+Gives your coding agent images, video clips, speech and music from 450+ live AI models (Veo 3.1, Seedance 2.0 & 2.5, Wan 3.0, Grok Imagine, Runway, Nano Banana 2.1,
 GPT Image, FLUX, Seedream and more) through GenMagic's remote MCP server, plus a skill that tells the agent when and
 how to use them.
 
