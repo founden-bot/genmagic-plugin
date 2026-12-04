@@ -1,6 +1,17 @@
 ---
 name: genmagic-media
 description: Use when the project needs a real image, icon, logo, illustration, short video clip, voiceover or music track (a hero image, an app icon, a product shot, a demo clip, a sound): generate it with the GenMagic MCP tools instead of leaving a placeholder.
+version: 1.0.1
+author: GenMagic <hello@genmagic.co>
+license: MIT
+triggers:
+  - generate an image
+  - make an app icon or logo
+  - create a hero image or illustration
+  - make a short video clip
+  - text to video
+  - add a voiceover
+  - generate music
 ---
 
 # Making media for the project with GenMagic
