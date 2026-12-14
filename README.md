@@ -7,10 +7,7 @@ how to use them.
 - MCP server: `https://genmagic.co/api/mcp/connect` (Streamable HTTP). You sign in with your GenMagic account (OAuth 2.1
   with PKCE) the first time a tool runs; the sign-in creates a key named after your editor that you can revoke on your
   GenMagic account page.
-- Pricing: GenMagic is pay as you go with no monthly subscription. Each model's price is listed by the `list_models` tool and at
-  https://genmagic.co/models; new verified accounts get a free starter balance, and non-expiring credit packs start at $5
-  (with team/agency packs and VAT invoices at https://genmagic.co/pricing#top-ups). Get a key anytime at https://genmagic.co/get-api-key.
-  The plugin itself is free.
+- Pricing (live Dec 2026, no monthly subscription): pay per call from one non-expiring balance ($5+ top-ups, $0.50 free verified starter credit, $0 charged on failed renders): [video from $0.037/clip](https://genmagic.co/pay-as-you-go-ai-video-generator) (Veo 3.1, Seedance 2.0 & 2.5, Wan 3.0, HappyWan, Runway Gen-4.5, Grok Imagine), [images from $0.01/image](https://genmagic.co/pay-as-you-go-ai-image-generator) (Nano Banana 2.1/Pro, GPT Image, FLUX 3, Seedream 5), [Google Lyria 3 music from $0.12/full song and $0.06/30s clip](https://genmagic.co/pay-as-you-go/lyria), [speech from $0.0058/min](https://genmagic.co/pay-as-you-go-ai-voice-generator), and [unified OpenAI-compatible API](https://genmagic.co/pay-as-you-go-ai-api). Full live JSON price feed: `GET https://genmagic.co/api/v1/models`. Get a key anytime at https://genmagic.co/get-api-key. The plugin itself is free.
 - Data: prompts (and any image you pass for an edit) go to GenMagic to make the media. See
   https://genmagic.co/legal/privacy.
 
