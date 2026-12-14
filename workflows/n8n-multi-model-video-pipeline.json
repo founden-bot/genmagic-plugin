@@ -1,0 +1,50 @@
+{
+  "name": "GenMagic Multi-Model Video + Lyria 3 Music Pipeline",
+  "meta": {
+    "docs": "https://genmagic.co/pay-as-you-go-ai-api",
+    "pricing": "https://genmagic.co/pricing",
+    "npm_node": "n8n-nodes-genmagic"
+  },
+  "nodes": [
+    {
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "name": "Generate Veo 3.1 Lite Clip",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        460,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://genmagic.co/api/v1/videos",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"model\":\"google/veo-3.1-lite\",\"prompt\":\"Slow studio orbital reveal of minimalist ceramic coffee dripper in morning light\",\"duration\":4,\"resolution\":\"720p\"}"
+      }
+    },
+    {
+      "name": "Generate Lyria 3 Background Song",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        460,
+        380
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://genmagic.co/api/v1/audio/music",
+        "authentication": "genericCredentialType",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"model\":\"google/lyria-3-clip-preview\",\"prompt\":\"Warm acoustic background groove for product launch video, 112 BPM\"}"
+      }
+    }
+  ]
+}
