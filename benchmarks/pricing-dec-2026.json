@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-12-14",
+  "source": "https://genmagic.co/api/v1/models",
+  "docs": "https://genmagic.co/pay-as-you-go-ai-api",
+  "minimum_topup_usd": 5,
+  "credits_expire": false,
+  "failed_render_cost_usd": 0,
+  "video_usd_per_second": {
+    "x-ai/grok-imagine-video-1.5-lite": 0.03,
+    "google/veo-3.1-lite": 0.045,
+    "alibaba/happywan": 0.075,
+    "heygen/heygen-avatar-6-turbo": 0.075,
+    "bytedance/seedance-2.0-fast": 0.0807,
+    "black-forest-labs/flux-3-1-video": 0.09,
+    "bytedance/seedance-2.5-flash": 0.10088,
+    "google/veo-3.1-fast": 0.12,
+    "heygen/heygen-avatar-6": 0.15,
+    "runway/gen-4.5": 0.18,
+    "minimax/hailuo-3": 0.195,
+    "google/veo-3.1": 0.3
+  },
+  "image_usd_per_image": {
+    "black-forest-labs/flux-3-1-image": 0.01125,
+    "black-forest-labs/flux-3-image-klein": 0.0135,
+    "bytedance-seed/seedream-5-5": 0.03,
+    "openai/gpt-image-2.6-sunburst": 0.0375,
+    "google/gemini-nano-banana-3": 0.0581
+  },
+  "music_usd_per_track": {
+    "google/lyria-3-clip-preview": 0.06,
+    "google/lyria-3-pro-preview": 0.12
+  }
+}
