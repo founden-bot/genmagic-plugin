@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-16",
   "source": "https://genmagic.co/api/v1/models",
   "docs": "https://genmagic.co/pay-as-you-go-ai-api",
   "minimum_topup_usd": 5,
@@ -24,10 +24,14 @@
     "black-forest-labs/flux-3-image-klein": 0.0135,
     "bytedance-seed/seedream-5-5": 0.03,
     "openai/gpt-image-2.6-sunburst": 0.0375,
-    "google/gemini-nano-banana-3": 0.0581
+    "google/gemini-nano-banana-3": 0.0581,
+    "recraft/remove-background": 0.015,
+    "recraft/recraft-v4-styles-vector": 0.075,
+    "recraft/recraft-v4.1-vector": 0.12
   },
   "music_usd_per_track": {
     "google/lyria-3-clip-preview": 0.06,
-    "google/lyria-3-pro-preview": 0.12
+    "google/lyria-3-pro-preview": 0.12,
+    "google/lyria-4": 0.15
   }
 }
