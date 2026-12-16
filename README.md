@@ -19,3 +19,5 @@ Support: hello@genmagic.co
 - Codex: `codex plugin marketplace add https://github.com/founden-bot/genmagic-plugin.git`, then install GenMagic from the plugin list.
 - Factory Droid: `droid plugin marketplace add https://github.com/founden-bot/genmagic-plugin.git`.
 - Claude Code: `claude plugin marketplace add https://github.com/founden-bot/genmagic-plugin.git`, then `claude plugin install genmagic@genmagic-media`.
+- Local stdio MCP (Claude Desktop, Cursor, Windsurf, Cline): `uvx genmagic-mcp` (PyPI: [`genmagic-mcp`](https://pypi.org/project/genmagic-mcp/)) or `npx -y genmagic-mcp` (npm).
+- Python multi-agent crews: `pip install crewai-genmagic langchain-genmagic` ([`crewai-genmagic`](https://pypi.org/project/crewai-genmagic/)).
