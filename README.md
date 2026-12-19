@@ -5,6 +5,7 @@ Generate **AI video** (Wan 3.0, Seedance 2.0 & 2.5, Veo 3.1, HappyWan, Gemini Om
 ## Remote MCP Server
 
 - **OAuth custom connector (Claude.ai, Claude Desktop, ChatGPT):** `https://genmagic.co/api/mcp/connect` (Streamable HTTP, OAuth 2.1 with PKCE, zero JSON config required). Setup guide: [genmagic.co/claude](https://genmagic.co/claude).
+- **Gemini CLI & Google ADK guide:** [genmagic.co/gemini](https://genmagic.co/gemini) (`pip install google-adk-genmagic` / `npm install google-adk-genmagic`).
 - **Bearer-key MCP endpoint (Claude Code, Cursor, VS Code, Windsurf, Gemini CLI):** `https://genmagic.co/api/mcp` with `Authorization: Bearer gm_live_<key>`. Get a key with **$0.50 free starter credit** at [genmagic.co/get-api-key](https://genmagic.co/get-api-key).
 - **Live JSON model catalog (no auth required):** `GET https://genmagic.co/api/v1/models`
 
