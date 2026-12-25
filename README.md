@@ -18,6 +18,10 @@ Generate **AI video** (Wan 3.0, Seedance 2.0 & 2.5, Veo 3.1, HappyWan, Gemini Om
 - **Local stdio MCP:** `uvx genmagic-mcp` (PyPI) or `npx -y genmagic-mcp` (npm).
 - **External Media Workflows (same balance):** [ComfyUI nodes](https://genmagic.co/comfyui) (`comfy node install genmagic`), [n8n verified node](https://genmagic.co/n8n), [Make.com app](https://genmagic.co/make), [Dify Marketplace plugin](https://genmagic.co/dify), [Zapier](https://genmagic.co/zapier), and [HighLevel](https://genmagic.co/highlevel).
 
+## Launching what you just built?
+
+The `product-launch-film` skill makes a launch video of a site or app that is already online, from its web address: the real screens, name, logo and words, and nothing generated. It is made and watched free on [genmagic.co/launch-video-maker](https://genmagic.co/launch-video-maker?utm_source=github&utm_medium=plugin-readme) without an account or a key; the files (1920x1080, 1080x1080, 1080x1920, four gallery pictures for Product Hunt, a poster and the logo) are $29 once.
+
 ## Pay-As-You-Go Pricing & Team/Agency Plans (No Subscription Required)
 
 Every generation is billed per asset from one shared USD balance (**$5 minimum top-up**, **never expires**, **$0 charged on failed renders**, **$0.50 free verified starter credit**):
