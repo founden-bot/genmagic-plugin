@@ -33,10 +33,28 @@ Every generation is billed per asset from one shared USD balance (**$5 minimum t
 
 | Plan | Monthly (+12% free credit) | Annual (2 months free, 12 months upfront) | Highlights |
 | --- | --- | --- | --- |
-| **Pro** | $18/mo ($20 credit) | $180/yr ($240 upfront credit) | +12% Auto Top-Up refills, VAT/tax-ID invoices |
+| **Pro** | $18/mo ($20 credit) | $180/yr ($216 upfront credit) | +12% Auto Top-Up refills, VAT/tax-ID invoices |
 | **Studio** | $49/mo ($55 credit) | **$490/yr ($588 upfront credit)** | Full annual pool upfront, zero monthly reset, up to 25 free team seats |
 | **Team & Agency** | $149/mo ($167 credit) | **$1,490/yr ($1,788 upfront credit)** | Zero monthly reset, up to 25 free team seats, [White-Label API](https://genmagic.co/white-label-ai-video-api) |
 
 - **Agencies & production studios:** [genmagic.co/agencies](https://genmagic.co/agencies)
 - **Developer docs & OpenAI-compatible REST API:** [genmagic.co/developers](https://genmagic.co/developers)
 - **Privacy:** prompts and reference images are sent to GenMagic to generate media ([genmagic.co/legal/privacy](https://genmagic.co/legal/privacy)). Support: `hello@genmagic.co`.
+
+## Batch Video & Image API Starters & Live Cost Matrix (`starters/`)
+
+Run **1 to 12 clips or images per batch pay-as-you-go** (or **up to 100 items per request** on Pro $18/mo, Studio $49/mo, or Team & Agency $149/mo) through one endpoint (`POST https://genmagic.co/api/v1/batches`) with `estimate_only: true` dry-run pricing, `max_total_cents` spend guards, Standard Webhooks callbacks, and **$0 charged on failed items**.
+
+- **Runnable starters in this repo:** [starters/README.md](./starters/README.md)
+  - [Next.js App Router + Vercel AI SDK (`genmagic-ai-provider@0.2.1`)](./starters/nextjs-vercel-ai-sdk/)
+  - [Remotion Programmatic Video + Lyria 4 Soundtrack + Batch Clips](./starters/remotion-programmatic-video/)
+  - [Python FastAPI E-commerce Catalog Batch Pipeline + Standard Webhooks (`genmagic@0.5.1`)](./starters/python-fastapi-ecommerce-batch/app.py)
+  - [AI Agent Frameworks & MCP (`langchain`, `openai-agents`, `crewai`, `pydantic-ai`, `agno`, `mastra`, `llamaindex`, `claude-agent-sdk`, `google-adk`)](./starters/ai-agents-mcp-batch/README.md)
+  - [Visual Automation & CMS (`n8n@0.2.0`, `Zapier v1.0.6`, `Make.com`, `Flowise`, `Directus`, `Sanity v1.1.0`, `ComfyUI`)](./starters/visual-automation-cms/README.md)
+- **Live Dec 26, 2026 cost-per-generation generator (reads `GET /api/v1/models`, no API key needed):**
+  - `node scripts/live-cost-matrix.mjs` or `python3 scripts/live-cost-matrix.py`
+  - Sample live rates: `xai/grok-imagine-video` ($0.075/s, 5s = $0.375), `wan/wan-3.0-i2v-fast` ($0.08/s, 5s = $0.40), `google/veo-3.1-lite` ($0.09/s with audio, 4s = $0.36), `bytedance/seedance-2.6-fast` ($0.10/s with audio, 5s = $0.50), `kuaishou/kling-4.5-preview` ($0.20/s with audio, 5s = $1.00), `recraft/remove-background` ($0.015/cutout), `google/lyria-4` ($0.15/full song).
+- **All 23 live Batch SDK, Agent & CMS packages (verified on npm & PyPI):**
+  - **npm (15):** `genmagic@0.5.0`, `genmagic-mcp@1.1.0`, `n8n-nodes-genmagic@0.2.0`, `genmagic-ai-provider@0.2.1`, `genmagic-tanstack-ai@0.2.0`, `langchain-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `claude-agent-sdk-genmagic@1.1.0`, `mastra-genmagic@1.1.0`, `llamaindex-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`, `flowise-genmagic@1.1.0`, `directus-extension-genmagic@1.1.0`, `sanity-plugin-genmagic@1.1.0`, `genmagic-pi@0.2.0`
+  - **PyPI (8):** `genmagic@0.5.1`, `genmagic-mcp@1.1.0`, `langchain-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `crewai-genmagic@1.1.0`, `pydantic-ai-genmagic@1.1.0`, `agno-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`
+- **Docs & instant API key ($0.50 free verified credit):** [genmagic.co/batch-video-api](https://genmagic.co/batch-video-api?utm_source=github&utm_medium=genmagic-plugin) | [genmagic.co/video-api-pricing](https://genmagic.co/video-api-pricing?utm_source=github&utm_medium=genmagic-plugin) | [genmagic.co/get-api-key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=genmagic-plugin)
