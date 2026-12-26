@@ -27,6 +27,9 @@ gives these tools:
 - `generate_music`: an original track from a description (e.g. `google/lyria-4` full song or `google/lyria-3-clip-preview` 30s clip).
 - `create_video` then `get_video`: a clip is a job. `create_video` returns an id at once and charges nothing;
   `get_video` returns the clip when it is ready and charges once, on completion.
+- `create_batch` then `get_batch`: generate 1 to 12 videos or images in one call on pay-as-you-go (up to 100 on any
+  monthly plan). Always call `create_batch` first with `estimate_only: true` and a `max_total_cents` guard, report
+  the total price, then run it once approved; failed items are never charged.
 - `generate_text`: text, code, an SVG graphic or a web page from any text model.
 
 How to use them well:
@@ -39,3 +42,4 @@ How to use them well:
 3. For a logo, icon, or crisp UI vector, use `generate_image` with `model: "recraft/recraft-v4-styles-vector"` (or `recraft/recraft-v4.1-vector`) for editable SVG paths, or `type: "logo"` for raster marks, then check it reads at small sizes.
 4. For transparent product or avatar cutouts, use `generate_image` with `model: "recraft/remove-background"` and pass the source image URL.
 5. For video, poll `get_video` every 15 to 30 seconds; clips usually take one to five minutes.
+6. When making multiple clips or images (product catalog, ad variations, storyboard shots), prefer `create_batch` over looping single calls: call with `estimate_only: true` first to show the total cost, then start the batch and check progress with `get_batch`.

@@ -15,8 +15,8 @@ Generate **AI video** (Wan 3.0, Seedance 2.0 & 2.5, Veo 3.1, HappyWan, Gemini Om
 - **Claude.ai / Claude Desktop (60-second custom connector):** Open **Customize > Connectors > + Add > Add custom connector**, paste `https://genmagic.co/api/mcp/connect`, and click **Connect**.
 - **Codex:** `codex plugin marketplace add https://github.com/founden-bot/genmagic-plugin.git`, then install GenMagic from the plugin list.
 - **Cursor / VS Code / Agent Skills:** `npx skills add https://genmagic.co/` or add `https://genmagic.co/api/mcp` as an HTTP MCP server.
-- **Local stdio MCP:** `uvx genmagic-mcp` (PyPI) or `npx -y genmagic-mcp` (npm).
-- **External Media Workflows (same balance):** [ComfyUI nodes](https://genmagic.co/comfyui) (`comfy node install genmagic`), [n8n verified node](https://genmagic.co/n8n), [Make.com app](https://genmagic.co/make), [Dify Marketplace plugin](https://genmagic.co/dify), [Zapier](https://genmagic.co/zapier), and [HighLevel](https://genmagic.co/highlevel).
+- **Local stdio MCP (`genmagic-mcp@1.1.0`, Official MCP Registry `co.genmagic/genmagic-mcp`):** `uvx genmagic-mcp` (PyPI) or `npx -y genmagic-mcp` (npm) with `create_batch` / `get_batch` (1-12 items pay-as-you-go, up to 100 on any monthly plan) and `estimate_only: true` dry-run pricing.
+- **External Media Workflows (same balance):** [Batch Video & Image API](https://genmagic.co/batch-video-api), [ComfyUI nodes](https://genmagic.co/comfyui) (`comfy node install genmagic`), [n8n verified node](https://genmagic.co/n8n) (`n8n-nodes-genmagic@0.2.0` with Batch resource), [Make.com app](https://genmagic.co/make), [Dify Marketplace plugin](https://genmagic.co/dify), [Zapier](https://genmagic.co/zapier), and [HighLevel](https://genmagic.co/highlevel).
 
 ## Launching what you just built?
 
