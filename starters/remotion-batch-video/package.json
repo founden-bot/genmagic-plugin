@@ -1,0 +1,56 @@
+{
+  "name": "remotion-genmagic",
+  "version": "1.0.0",
+  "description": "Generate and cache AI video B-roll (Muse Video 2, Veo 3.1, Wan 3.0, HappyWan, Seedance 2.6), product images (Nano Banana 3, Muse Image 2), voiceovers, music (Lyria 4), and 100-item batches directly into Remotion public/ using one pay-as-you-go GenMagic API key.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "bin": {
+    "remotion-genmagic": "bin/cli.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "remotion",
+    "ai-video",
+    "video-generation",
+    "genmagic",
+    "veo-3",
+    "muse-video-2",
+    "seedance",
+    "wan-3",
+    "happywan",
+    "nano-banana",
+    "lyria-4",
+    "text-to-speech",
+    "batch-video-api",
+    "programmatic-video",
+    "faceless-video"
+  ],
+  "author": "GenMagic <hello@genmagic.co> (https://genmagic.co)",
+  "license": "MIT",
+  "homepage": "https://genmagic.co/batch-video-api?utm_source=npm&utm_medium=package&utm_campaign=remotion-genmagic",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/genmagic-plugin.git",
+    "directory": "starters/remotion-batch-video"
+  },
+  "bugs": {
+    "url": "https://genmagic.co/developers"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
