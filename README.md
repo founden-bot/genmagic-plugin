@@ -1,6 +1,6 @@
 # GenMagic Plugin & Remote MCP Server (Claude, Cursor, Codex, Gemini CLI)
 
-Generate **AI video** (Wan 3.0, Seedance 2.0 & 2.5, Veo 3.1, HappyWan, Gemini Omni 1.2 Flash, Runway, Grok Imagine), **product & marketing images** (Nano Banana 2.1/Pro/3, GPT Image 2.6, FLUX 3.1, Seedream 5.5), **transparent background cutouts & editable SVG vectors** (Recraft), **voiceovers**, and **music** (Google Lyria 4 & 3) across **450+ live AI models** from one pay-as-you-go balance inside Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, and Gemini CLI.
+Generate **AI video** (Muse Video 2 [#1 LMArena, 1612 Elo], Wan 3.0, Seedance 2.6/2.5/2.0, Veo 3.1, HappyWan 45s, Runway Gen-4.5, Grok Imagine), **product & marketing images** (Nano Banana 2.1/Pro/3, GPT Image 2.6, FLUX 3.1, Seedream 5.5), **transparent background cutouts & editable SVG vectors** (Recraft), **voiceovers**, and **music** (Google Lyria 4 & 3) across **450+ live AI models** from one pay-as-you-go balance inside Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, and Gemini CLI.
 
 ## Remote MCP Server
 
