@@ -88,3 +88,7 @@ Live catalog JSON (no auth): `GET https://genmagic.co/api/v1/models` · Full tab
 ## License
 
 MIT
+
+## OpenAI SDK Multimodal Batch Starter
+
+- [`openai-sdk-multimodal-batch/`](./openai-sdk-multimodal-batch/): Drop-in official `openai` Python & TypeScript SDK + `POST /api/v1/batches` commercial ad/product pipeline with `$0` dry-run quote (`estimate_only`), hard budget cap (`max_total_cents`), `Idempotency-Key`, and `webhook_url`.
