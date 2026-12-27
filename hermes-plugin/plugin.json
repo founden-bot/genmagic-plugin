@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "genmagic",
+  "version": "1.0.0",
+  "description": "Generate AI video, images, speech, music, and 100-item media batches across 470+ models (Veo, Kling, Nano Banana, FLUX, GPT Image, Lyria) through GenMagic's hosted MCP server, with live per-output pricing before every run.",
+  "author": {
+    "name": "GenMagic",
+    "email": "hello@genmagic.co",
+    "url": "https://genmagic.co"
+  },
+  "repository": "https://github.com/founden-bot/genmagic-plugin",
+  "homepage": "https://genmagic.co/mcp?utm_source=hermes&utm_medium=plugin",
+  "license": "MIT",
+  "keywords": [
+    "genmagic",
+    "ai-video",
+    "ai-image",
+    "text-to-speech",
+    "music-generation",
+    "batch-video",
+    "veo",
+    "kling",
+    "flux",
+    "nano-banana",
+    "media-generation",
+    "mcp"
+  ]
+}

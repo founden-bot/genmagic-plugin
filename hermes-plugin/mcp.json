@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "genmagic": {
+      "type": "streamable-http",
+      "url": "https://genmagic.co/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GENMAGIC_API_KEY}",
+        "X-GenMagic-Client": "hermes-plugin/1.0.0",
+        "User-Agent": "genmagic-hermes-plugin/1.0.0"
+      }
+    }
+  }
+}
