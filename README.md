@@ -58,3 +58,16 @@ Run **1 to 12 clips or images per batch pay-as-you-go** (or **up to 100 items pe
   - **npm (15):** `genmagic@0.5.0`, `genmagic-mcp@1.1.0`, `n8n-nodes-genmagic@0.2.0`, `genmagic-ai-provider@0.2.1`, `genmagic-tanstack-ai@0.2.0`, `langchain-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `claude-agent-sdk-genmagic@1.1.0`, `mastra-genmagic@1.1.0`, `llamaindex-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`, `flowise-genmagic@1.1.0`, `directus-extension-genmagic@1.1.0`, `sanity-plugin-genmagic@1.1.0`, `genmagic-pi@0.2.0`
   - **PyPI (8):** `genmagic@0.5.1`, `genmagic-mcp@1.1.0`, `langchain-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `crewai-genmagic@1.1.0`, `pydantic-ai-genmagic@1.1.0`, `agno-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`
 - **Docs & instant API key ($0.50 free verified credit):** [genmagic.co/batch-video-api](https://genmagic.co/batch-video-api?utm_source=github&utm_medium=genmagic-plugin) | [genmagic.co/video-api-pricing](https://genmagic.co/video-api-pricing?utm_source=github&utm_medium=genmagic-plugin) | [genmagic.co/get-api-key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=genmagic-plugin)
+
+
+## Grok, Grok Bot, Cursor & Perplexity Custom Connectors (v1.2.0)
+
+GenMagic's remote Streamable HTTP MCP server works across non-ChatGPT AI assistants out of the box:
+
+- **Grok / Grok Bot / Cursor (Streamable HTTP):** add `https://genmagic.co/api/mcp` (4 free no-key tools: `list_models`, `list_use_cases`, `estimate_agency_budget`, `make_launch_film`; pass `Authorization: Bearer gm_live_...` for generation and 100-item Batch API calls).
+- **Perplexity Custom Connectors (OAuth 2.1 + PKCE):** connect `https://genmagic.co/api/mcp/connect` in **Connectors > Add custom connector** or via `perplexity computer connectors create genmagic --url https://genmagic.co/api/mcp/connect`.
+- **Direct Switcher & Instant Checkout Pages ($5 non-expiring PAYG, no monthly subscription):**
+  - [Pay-as-you-go AI Video Generator](https://genmagic.co/pay-as-you-go-ai-video-generator?utm_source=github&utm_medium=plugin_readme) (Meta Muse Video 2 from $0.045/s, Wan 3.0 from $0.045/s, Veo 3.1 Lite from $0.075/s, Seedance 2.6 Flash from $0.099/s, Runway Gen-4.5 $0.18/s)
+  - [Bulk AI Video Generator (1-100 items)](https://genmagic.co/bulk-ai-video-generator?utm_source=github&utm_medium=plugin_readme) & [Batch Video API](https://genmagic.co/batch-video-api?utm_source=github&utm_medium=plugin_readme)
+  - Switchers: [GenMagic vs Kling](https://genmagic.co/vs/kling?utm_source=github&utm_medium=plugin_readme) | [GenMagic vs Runway API](https://genmagic.co/vs/runway-api?utm_source=github&utm_medium=plugin_readme) | [GenMagic vs HeyGen & Synthesia](https://genmagic.co/vs/heygen-synthesia?utm_source=github&utm_medium=plugin_readme) | [GenMagic vs Suno (Google Lyria 4/3 from $0.06/song)](https://genmagic.co/vs/suno?utm_source=github&utm_medium=plugin_readme)
+  - [Pricing & Plans (PAYG from $5, Pro $18/mo, Studio $49/mo)](https://genmagic.co/pricing?utm_source=github&utm_medium=plugin_readme)
