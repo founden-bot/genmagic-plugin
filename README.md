@@ -71,3 +71,12 @@ GenMagic's remote Streamable HTTP MCP server works across non-ChatGPT AI assista
   - [Bulk AI Video Generator (1-100 items)](https://genmagic.co/bulk-ai-video-generator?utm_source=github&utm_medium=plugin_readme) & [Batch Video API](https://genmagic.co/batch-video-api?utm_source=github&utm_medium=plugin_readme)
   - Switchers: [GenMagic vs Kling](https://genmagic.co/vs/kling?utm_source=github&utm_medium=plugin_readme) | [GenMagic vs Runway API](https://genmagic.co/vs/runway-api?utm_source=github&utm_medium=plugin_readme) | [GenMagic vs HeyGen & Synthesia](https://genmagic.co/vs/heygen-synthesia?utm_source=github&utm_medium=plugin_readme) | [GenMagic vs Suno (Google Lyria 4/3 from $0.06/song)](https://genmagic.co/vs/suno?utm_source=github&utm_medium=plugin_readme)
   - [Pricing & Plans (PAYG from $5, Pro $18/mo, Studio $49/mo)](https://genmagic.co/pricing?utm_source=github&utm_medium=plugin_readme)
+
+## Live Multi-Modal API Pricing & Machine-Readable Briefs (Video, Image, Voice & Music)
+
+- **Video API pricing (per second):** https://genmagic.co/video-api-pricing
+- **Image & SVG API pricing (per image):** https://genmagic.co/image-api-pricing
+- **Voice / TTS API pricing (per minute & per 1k chars):** https://genmagic.co/voice-api-pricing
+- **Perplexity Remote MCP & API guide:** https://genmagic.co/perplexity
+- **Upfront dry-run cost quotes ($0):** `POST https://genmagic.co/api/v1/estimate`
+- **Live 3-modality CC BY 4.0 briefs:** https://genmagic.co/media-api-brief.json | https://genmagic.co/media-api-brief.md
