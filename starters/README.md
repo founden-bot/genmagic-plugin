@@ -1,6 +1,6 @@
 # GenMagic Batch Video & Image API Starters + Live Cost Benchmarks
 
-Production starter templates, runnable live cost-per-generation scripts, and setup guides across all **20+ live GenMagic Batch Video & Image API packages** (`genmagic@0.5.0` / `0.5.1`, `genmagic-mcp@1.1.0`, `n8n-nodes-genmagic@0.2.0`, `genmagic-ai-provider@0.2.1`, `langchain-genmagic@1.1.0`, `crewai-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `claude-agent-sdk-genmagic@1.1.0`, `pydantic-ai-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`, `mastra-genmagic@1.1.0`, `llamaindex-genmagic@1.1.0`, `agno-genmagic@1.1.0`, `genmagic-tanstack-ai@0.2.0`, `flowise-genmagic@1.1.0`, `directus-extension-genmagic@1.1.0`, `sanity-plugin-genmagic@1.1.0`, `genmagic-pi@0.2.0`, `comfyui-genmagic@1.2.1`, Zapier `1.0.6`, and Make.com).
+Production starter templates, runnable live cost-per-generation scripts, and setup guides across all **20+ live GenMagic Batch Video & Image API packages** (`genmagic@0.6.0` (npm) / `0.7.0` (PyPI), `genmagic-mcp@1.1.0`, `n8n-nodes-genmagic@0.3.0`, `genmagic-ai-provider@0.3.0`, `langchain-genmagic@1.2.0`, `crewai-genmagic@1.2.0`, `openai-agents-genmagic@1.2.0`, `claude-agent-sdk-genmagic@1.2.0`, `pydantic-ai-genmagic@1.1.0`, `google-adk-genmagic@1.2.0`, `mastra-genmagic@1.1.0`, `llamaindex-genmagic@1.1.0`, `agno-genmagic@1.1.0`, `genmagic-tanstack-ai@0.2.0`, `flowise-genmagic@1.1.0`, `directus-extension-genmagic@1.1.0`, `sanity-plugin-genmagic@1.1.0`, `genmagic-pi@0.2.0`, `comfyui-genmagic@1.2.1`, Zapier `1.0.6`, and Make.com).
 
 One API key (`GENMAGIC_API_KEY`) and one balance cover **479 live models** (37 video, 70 image/vector/cutout, music, speech, text):
 - **Dry-run cost quote before spending $0.01:** `estimate_only: true` returns exact `estimated_total_cents`, `balance_cents`, and `covered`.
@@ -63,11 +63,11 @@ Live catalog JSON (no auth): `GET https://genmagic.co/api/v1/models` · Full tab
 
 | Starter Folder | Best For | Stack |
 | --- | --- | --- |
-| [`starters/nextjs-vercel-ai-sdk/`](starters/nextjs-vercel-ai-sdk/) | Indie AI-app builders | Next.js App Router + `genmagic-ai-provider@0.2.1` + `genmagic@0.5.0` |
+| [`starters/nextjs-vercel-ai-sdk/`](starters/nextjs-vercel-ai-sdk/) | Indie AI-app builders | Next.js App Router + `genmagic-ai-provider@0.3.0` + `genmagic@0.5.0` |
 | [`starters/remotion-programmatic-video/`](starters/remotion-programmatic-video/) | Programmatic video engineers | Remotion `<OffthreadVideo>` + `genmagic@0.5.0` Batch B-roll + Lyria 4 |
 | [`starters/python-fastapi-ecommerce-batch/`](starters/python-fastapi-ecommerce-batch/) | SaaS & e-commerce backend teams | FastAPI + `genmagic>=0.5.1` dry-run quote & 100-SKU batch webhook API |
 | [`starters/ai-agents-mcp-batch/`](starters/ai-agents-mcp-batch/) | AI-agent & MCP engineers | `genmagic-mcp@1.1.0` (`co.genmagic/genmagic-mcp`), LangChain, CrewAI, OpenAI Agents, Claude Agent SDK, Google ADK, Pydantic AI, Mastra, LlamaIndex, Agno, TanStack AI, Pi |
-| [`starters/visual-automation-cms/`](starters/visual-automation-cms/) | Creative-automation ops & CMS teams | `n8n-nodes-genmagic@0.2.0`, Zapier `1.0.6`, Make.com, ComfyUI `1.2.1`, Flowise `1.1.0`, Directus `1.1.0`, Sanity `1.1.0` |
+| [`starters/visual-automation-cms/`](starters/visual-automation-cms/) | Creative-automation ops & CMS teams | `n8n-nodes-genmagic@0.3.0`, Zapier `1.0.6`, Make.com, ComfyUI `1.2.1`, Flowise `1.1.0`, Directus `1.1.0`, Sanity `1.1.0` |
 
 ## Billing, Plans & Unit Economics
 
