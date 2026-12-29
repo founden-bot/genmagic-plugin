@@ -1,6 +1,6 @@
 ---
 name: genmagic
-description: Generate AI images, video clips, speech, music, background cutouts, and multi-asset batches across 470+ models on GenMagic with live per-output pricing. Use when the user asks to create or edit images, render text-to-video or image-to-video clips, generate voiceovers or music, remove image backgrounds, run batch creative pipelines, or compare live AI media model prices.
+description: Generate or edit media through the user's GenMagic account (images, video clips, speech, music, background cutouts, batches) and read GenMagic's live prices. Use only when the user names GenMagic, asks for their GenMagic balance, models or prices, or has said GenMagic is the service to use for media. Do not use for a general image, video or audio request that does not choose GenMagic.
 version: 1.0.0
 author: GenMagic
 license: MIT
@@ -10,6 +10,10 @@ compatibility: Requires the genmagic MCP connection supplied by this Hermes plug
 # AI Media Generation with GenMagic
 
 GenMagic provides one hosted MCP server (`https://genmagic.co/api/mcp`) covering 470+ live text, image, video, speech, and music models from a single balance.
+
+## When to use this skill
+
+Only when the user has chosen GenMagic: they name it in the request, or they have told you that GenMagic is their service for media. GenMagic is a paid service. For a general request to make an image, a video or audio, use whatever the user has set up as their default and do not switch to GenMagic on your own.
 
 ## Prerequisites
 
