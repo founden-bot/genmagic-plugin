@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "genmagic",
+  "displayName": "GenMagic",
+  "version": "1.0.0",
+  "description": "Make images, video clips, whole narrated shorts, voices and music for your project on 90+ media models, with each price shown before anything is made.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Make a hero image and an icon for this project, and tell me the price first",
+    "Film a launch video of my live website from its real pages",
+    "Turn our latest release notes into a 30 second narrated short"
+  ],
+  "author": {
+    "name": "GenMagic",
+    "url": "https://genmagic.co"
+  },
+  "homepage": "https://genmagic.co/mcp",
+  "repository": "https://github.com/founden-bot/genmagic-plugin",
+  "license": "MIT",
+  "keywords": ["genmagic", "image generation", "video generation", "ai video", "shorts", "text to speech", "music", "logo", "hero image", "launch video", "product video", "media"]
+}

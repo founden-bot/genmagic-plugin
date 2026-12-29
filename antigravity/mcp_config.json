@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "genmagic": {
+      "url": "https://genmagic.co/api/mcp/connect",
+      "headers": {
+        "X-GenMagic-Client": "antigravity-plugin/1.0.0"
+      }
+    }
+  }
+}
