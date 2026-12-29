@@ -3,7 +3,7 @@ import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 export const DEFAULT_BASE_URL = "https://genmagic.co/api/v1";
-export const CLIENT_HEADER = "remotion-genmagic/1.0.0";
+export const CLIENT_HEADER = "remotion-genmagic/1.1.0";
 
 export const RECOMMENDED_MODELS = Object.freeze({
   videoFast: "meta/muse-video-2",
@@ -120,6 +120,68 @@ export async function checkUsage(opts = {}) {
 }
 
 /**
+ * Quote exact USD / cent cost before spending ($0 dry-run via POST /api/v1/estimate).
+ */
+export async function estimateCost(params, opts = {}) {
+  if (!params?.model) {
+    throw new GenMagicRemotionError("estimateCost requires a model id.", { code: "invalid_model" });
+  }
+  const apiKey = resolveApiKey(opts.apiKey);
+  const baseUrl = opts.baseUrl || DEFAULT_BASE_URL;
+  const body = {
+    model: params.model,
+    ...(params.duration !== undefined ? { duration: params.duration } : {}),
+    ...(params.resolution ? { resolution: params.resolution } : {}),
+    ...(params.generate_audio !== undefined ? { generate_audio: params.generate_audio } : {}),
+    ...(params.count !== undefined ? { count: params.count } : {}),
+    ...(params.size ? { size: params.size } : {}),
+    ...(params.quality ? { quality: params.quality } : {}),
+  };
+  return apiJson(baseUrl, apiKey, "/estimate", { method: "POST", body: JSON.stringify(body) }, opts.fetch);
+}
+
+/**
+ * Plan a consistent-character multi-scene storyboard (POST /api/v1/storyboards).
+ */
+export async function createStoryboard(params, opts = {}) {
+  if (!params?.brief && !params?.prompt) {
+    throw new GenMagicRemotionError("createStoryboard requires a brief or prompt.", { code: "invalid_prompt" });
+  }
+  const apiKey = resolveApiKey(opts.apiKey);
+  const baseUrl = opts.baseUrl || DEFAULT_BASE_URL;
+  return apiJson(baseUrl, apiKey, "/storyboards", { method: "POST", body: JSON.stringify(params) }, opts.fetch);
+}
+
+/**
+ * Stitch finished MP4 clip URLs into one video with optional voiceover and captions (POST /api/v1/videos/join, $0).
+ * If `opts.outDir` or `opts.download` is set, saves the joined MP4 locally for Remotion `staticFile()`.
+ */
+export async function joinClips(params, opts = {}) {
+  if (!Array.isArray(params?.clips) || params.clips.length < 2) {
+    throw new GenMagicRemotionError("joinClips requires at least 2 clip URLs in params.clips.", { code: "invalid_clips" });
+  }
+  const apiKey = resolveApiKey(opts.apiKey);
+  const baseUrl = opts.baseUrl || DEFAULT_BASE_URL;
+  const fetchImpl = opts.fetch || fetch;
+  const result = await apiJson(
+    baseUrl,
+    apiKey,
+    "/videos/join",
+    { method: "POST", body: JSON.stringify(params) },
+    fetchImpl,
+  );
+  const outputUrl = result?.url || result?.output_url || null;
+  if (outputUrl && (opts.download || opts.outDir || opts.filename)) {
+    const outDir = opts.outDir || path.resolve(process.cwd(), "public/genmagic");
+    const filename = opts.filename || `${assetCacheKey("joined", { clips: params.clips, voiceover: params.voiceover_url || null })}.mp4`;
+    const filePath = path.join(outDir, filename);
+    await downloadToFile(outputUrl, filePath, fetchImpl);
+    return { ...result, url: outputUrl, filePath, staticPath: `genmagic/${filename}` };
+  }
+  return { ...result, url: outputUrl };
+}
+
+/**
  * List live GenMagic models (video, image, audio, text) with real-time per-second/per-asset pricing.
  */
 export async function listModels(opts = {}) {
@@ -147,7 +209,7 @@ export async function generateVideoAsset(params, opts = {}) {
   if (!params?.prompt) {
     throw new GenMagicRemotionError("generateVideoAsset requires a non-empty prompt.", { code: "invalid_prompt" });
   }
-  const payload = {
+  const cachePayload = {
     model: params.model || RECOMMENDED_MODELS.videoFast,
     prompt: params.prompt,
     duration: params.duration ?? 5,
@@ -156,9 +218,16 @@ export async function generateVideoAsset(params, opts = {}) {
     ...(params.generate_audio !== undefined ? { generate_audio: params.generate_audio } : {}),
     ...(params.image ? { image: params.image } : {}),
   };
+  const payload = {
+    ...cachePayload,
+    ...(params.customer ? { customer: params.customer } : {}),
+    ...(params.webhook_url ? { webhook_url: params.webhook_url } : {}),
+    ...(params.max_cost_cents !== undefined ? { max_cost_cents: params.max_cost_cents } : {}),
+    ...(params.fallback_model ? { fallback_model: params.fallback_model } : {}),
+  };
 
   const outDir = opts.outDir || path.resolve(process.cwd(), "public/genmagic");
-  const filename = opts.filename || `${assetCacheKey("video", payload)}.mp4`;
+  const filename = opts.filename || `${assetCacheKey("video", cachePayload)}.mp4`;
   const filePath = path.join(outDir, filename);
   const staticPath = `genmagic/${filename}`;
 
@@ -220,16 +289,21 @@ export async function generateImageAsset(params, opts = {}) {
   if (!params?.prompt && params?.model !== RECOMMENDED_MODELS.removeBackground) {
     throw new GenMagicRemotionError("generateImageAsset requires a prompt.", { code: "invalid_prompt" });
   }
-  const payload = {
+  const cachePayload = {
     model: params.model || RECOMMENDED_MODELS.imagePro,
     ...(params.prompt ? { prompt: params.prompt } : {}),
     ...(params.size ? { size: params.size } : {}),
     ...(params.aspect_ratio ? { aspect_ratio: params.aspect_ratio } : {}),
     ...(params.image ? { image: params.image } : {}),
   };
+  const payload = {
+    ...cachePayload,
+    ...(params.customer ? { customer: params.customer } : {}),
+    ...(params.max_cost_cents !== undefined ? { max_cost_cents: params.max_cost_cents } : {}),
+  };
 
   const outDir = opts.outDir || path.resolve(process.cwd(), "public/genmagic");
-  const filename = opts.filename || `${assetCacheKey("image", payload)}.png`;
+  const filename = opts.filename || `${assetCacheKey("image", cachePayload)}.png`;
   const filePath = path.join(outDir, filename);
   const staticPath = `genmagic/${filename}`;
 
@@ -369,6 +443,7 @@ export async function renderBatchAssets(batchSpec, opts = {}) {
     ...(batchSpec.estimate_only !== undefined ? { estimate_only: batchSpec.estimate_only } : {}),
     ...(batchSpec.max_total_cents !== undefined ? { max_total_cents: batchSpec.max_total_cents } : {}),
     ...(batchSpec.webhook_url ? { webhook_url: batchSpec.webhook_url } : {}),
+    ...(batchSpec.customer ? { customer: batchSpec.customer } : {}),
   };
   return apiJson(baseUrl, apiKey, "/batches", { method: "POST", body: JSON.stringify(body) }, fetchImpl);
 }
