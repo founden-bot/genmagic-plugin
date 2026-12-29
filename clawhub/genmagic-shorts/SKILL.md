@@ -26,6 +26,8 @@ GenMagic is a paid service with a prepaid balance. Every scene is charged when i
 
 If `GENMAGIC_API_KEY` is not set, stop and tell the person: "This needs a GenMagic key. New accounts start with a little free credit: https://genmagic.co/get-api-key?utm_source=clawhub&utm_medium=skill&utm_campaign=shorts". Never print the key or write it into a file.
 
+**What leaves this computer.** The idea, the script or the link, and the addresses of any pictures, go to genmagic.co, also when you only ask for a price, and from there to the makers of the models that write, read and film it. Nothing else is sent: no files, no other conversation. Say so before the first request, and leave out anything private the video does not need. How it is kept: https://genmagic.co/privacy
+
 ## 1. Settle the words
 
 Send exactly one of these:
@@ -62,13 +64,13 @@ What else it takes, all optional:
 
 ## 3. Make it
 
-The same body without `estimate_only`, with a ceiling a little above the price they agreed to, and a key of its own so that a retry is never paid twice:
+**Only after the person said yes to the price from step 2.** No yes, no request. The same body without `estimate_only`, with a ceiling a fifth above that price, since the new words can come out a little longer (say so when you ask), and a key of its own so that a retry is never paid twice:
 
 ```bash
 curl -s -X POST https://genmagic.co/api/v1/shorts \
   -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-shorts/1.0.0" -H "Content-Type: application/json" \
   -H "Idempotency-Key: octopus-2026-12-29" \
-  -d '{"idea":"Why octopuses have three hearts","duration":30,"max_cost_cents":160}'
+  -d '{"idea":"Why octopuses have three hearts","duration":30,"max_cost_cents":170}'
 ```
 
 Then read it every 20 seconds until `status` is `completed` or `failed`. It usually takes one to five minutes:
@@ -92,11 +94,11 @@ To do it here instead, so that they see each script first: read the feed on a sc
 1. Agree on the subject, the language, the length and the hour.
 2. Price one as in step 2 and say what a month costs: times 30 for every day, times 22 for weekdays.
 3. Make the first one now and show it, so they know what they will get.
-4. Only when they agree to that price for every run, save one automation:
+4. Every later run spends money without asking again. Say that in these words, and save the automation only after a clear yes to the price of each run and of the month. Tell them how to stop it.
 
 ```bash
 openclaw automations create "0 8 * * *" \
-  "Use the genmagic-shorts skill. Make one 30-second short in English about a sea animal you have not used before. I agreed to at most 160 cents a run, so set max_cost_cents to 160 and do not ask again. Use the Idempotency-Key sea-animals- followed by today's date. If the balance is too low, make nothing and tell me. Send me the finished short." \
+  "Use the genmagic-shorts skill. Make one 30-second short in English about a sea animal you have not used before. I agreed to at most 170 cents a run, so set max_cost_cents to 170 and do not ask again. Use the Idempotency-Key sea-animals- followed by today's date. If the balance is too low, make nothing and tell me. Send me the finished short." \
   --name "Daily sea animal short" --tz "America/New_York" --session isolated --announce
 ```
 
