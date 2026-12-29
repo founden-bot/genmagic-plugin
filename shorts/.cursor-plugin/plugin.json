@@ -1,0 +1,29 @@
+{
+  "name": "genmagic-shorts",
+  "displayName": "GenMagic Shorts",
+  "version": "1.0.0",
+  "description": "Finished short videos from an idea or a script: filmed scenes, a narrator, captions and music in one MP4, for TikTok, Reels and YouTube Shorts. Once, or one every day on a schedule. The price is shown first.",
+  "author": {
+    "name": "GenMagic",
+    "email": "hello@genmagic.co"
+  },
+  "homepage": "https://genmagic.co/shorts-api",
+  "repository": "https://github.com/founden-bot/genmagic-plugin",
+  "license": "MIT",
+  "keywords": [
+    "shorts",
+    "youtube shorts",
+    "tiktok",
+    "reels",
+    "faceless video",
+    "short video",
+    "script to video",
+    "narrated video",
+    "video maker",
+    "automation",
+    "schedule",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg",
+  "mcpServers": "./mcp.json"
+}

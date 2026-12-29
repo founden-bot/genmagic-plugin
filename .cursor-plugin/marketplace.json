@@ -17,6 +17,11 @@
       "name": "genmagic-ads",
       "source": "./ads",
       "description": "Video ads for a business or a product, from its web address or one photo: a finished ad with scenes, voice, music and logo, or many versions of a shot to test. Every price is shown before anything is made."
+    },
+    {
+      "name": "genmagic-shorts",
+      "source": "./shorts",
+      "description": "Finished vertical shorts from one idea, an article or a script: filmed scenes, a narrator, captions and music in one video of 10 to 90 seconds. Once, or one every day. Every price is shown before anything is made."
     }
   ]
 }

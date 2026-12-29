@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "genmagic-shorts": {
+      "type": "http",
+      "url": "https://genmagic.co/api/mcp/shorts"
+    }
+  }
+}
