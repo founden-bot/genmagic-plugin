@@ -33,6 +33,10 @@ export interface VideoAssetParams {
   aspect_ratio?: string;
   generate_audio?: boolean;
   image?: string;
+  customer?: string;
+  webhook_url?: string;
+  max_cost_cents?: number;
+  fallback_model?: string;
 }
 
 export interface ImageAssetParams {
@@ -41,6 +45,25 @@ export interface ImageAssetParams {
   size?: string;
   aspect_ratio?: string;
   image?: string;
+  customer?: string;
+  max_cost_cents?: number;
+}
+
+export interface EstimateParams {
+  model: string;
+  duration?: number;
+  resolution?: string;
+  generate_audio?: boolean;
+  count?: number;
+  size?: string;
+  quality?: string;
+}
+
+export interface JoinClipsParams {
+  clips: string[];
+  voiceover_url?: string;
+  captions?: boolean;
+  [key: string]: unknown;
 }
 
 export interface VoiceoverAssetParams {
@@ -62,6 +85,7 @@ export interface BatchSpec {
   estimate_only?: boolean;
   max_total_cents?: number;
   webhook_url?: string;
+  customer?: string;
 }
 
 export class GenMagicRemotionError extends Error {
@@ -75,6 +99,12 @@ export class GenMagicRemotionError extends Error {
 export function resolveApiKey(explicitKey?: string): string;
 export function assetCacheKey(kind: string, payload: Record<string, unknown>): string;
 export function checkUsage(opts?: ClientOptions): Promise<Record<string, unknown>>;
+export function estimateCost(params: EstimateParams, opts?: ClientOptions): Promise<Record<string, unknown>>;
+export function createStoryboard(params: Record<string, unknown>, opts?: ClientOptions): Promise<Record<string, unknown>>;
+export function joinClips(
+  params: JoinClipsParams,
+  opts?: ClientOptions & { download?: boolean },
+): Promise<Record<string, unknown> & { url: string | null; filePath?: string; staticPath?: string }>;
 export function listModels(opts?: ClientOptions & { category?: "video" | "image" | "audio" | "text" }): Promise<Array<Record<string, unknown>>>;
 export function generateVideoAsset(
   params: VideoAssetParams,
