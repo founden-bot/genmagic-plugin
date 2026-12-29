@@ -8,6 +8,10 @@ Price three different openings with the same middle and ending. The notebook sta
 
 With [GenMagic connected to Claude](https://genmagic.co/claude?utm_source=github&utm_medium=plugin&utm_campaign=studio-cuts-claude), upload the skill ZIP or use the skill in this plugin. Try “Plan three 18-second pottery teasers. Change the opening, reuse the wheel and cup shots and show me the price before making any clips.”
 
+## One ad, a version for every presenter or product
+
+[Open the starter](ad-versions): give the link to an ad you already have and a list of pictures. Each picture becomes its own version, with the same shots, room and movement. The price comes first, without a key.
+
 ## Videos on a schedule with GitHub Actions
 
 [Open the starter](scheduled-videos): new clips every morning from a list of prompts, with the price of a month first, a ceiling on every run, and no server.
