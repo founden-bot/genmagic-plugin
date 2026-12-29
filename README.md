@@ -8,6 +8,13 @@ Price three different openings with the same middle and ending. The notebook sta
 
 With [GenMagic connected to Claude](https://genmagic.co/claude?utm_source=github&utm_medium=plugin&utm_campaign=studio-cuts-claude), upload the skill ZIP or use the skill in this plugin. Try “Plan three 18-second pottery teasers. Change the opening, reuse the wheel and cup shots and show me the price before making any clips.”
 
+## Videos on a schedule
+
+A daily short, product clips every Monday, new ad versions each week. You see the price of a month before anything is saved, every run has a ceiling, and a run that fires twice is paid once.
+
+- **Your agent runs it** (Grok Bot, Cursor, Claude Code, Codex): connect `https://genmagic.co/api/mcp/connect` and ask for a routine. The tool `plan_routine` answers with the price of a month on your account and the text to save. [Work out yours first](https://genmagic.co/grok-bot?utm_source=github&utm_medium=plugin&utm_campaign=scheduled-videos), or read the [skill](skills/genmagic-scheduled-videos/SKILL.md).
+- **GitHub runs it**: [one workflow and one file of Node](starters/scheduled-videos), with no packages and no server.
+
 Generate **AI video** (Muse Video 2 [#1 LMArena, 1612 Elo], Wan 3.0, Seedance 2.6/2.5/2.0, Veo 3.1, HappyWan 45s, Runway Gen-4.5, Grok Imagine), **product & marketing images** (Nano Banana 2.1/Pro/3, GPT Image 2.6, FLUX 3.1, Seedream 5.5), **transparent background cutouts & editable SVG vectors** (Recraft), **voiceovers**, and **music** (Google Lyria 4 & 3) across **450+ live AI models** from one pay-as-you-go balance inside Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, and Gemini CLI.
 
 ## Remote MCP Server

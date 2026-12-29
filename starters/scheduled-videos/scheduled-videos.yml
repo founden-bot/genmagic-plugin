@@ -1,0 +1,48 @@
+# Copy to .github/workflows/scheduled-videos.yml and add the repository secret GENMAGIC_API_KEY.
+name: Scheduled videos
+
+on:
+  schedule:
+    - cron: "17 7 * * *" # every day at 07:17 UTC. Mondays only: "17 7 * * 1", with RUNS_PER_WEEK 1
+  workflow_dispatch:
+    inputs:
+      price_only:
+        description: Only show what it costs
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scheduled-videos
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GENMAGIC_API_KEY: ${{ secrets.GENMAGIC_API_KEY }}
+      PER_RUN: "2"
+      RUNS_PER_WEEK: "7"
+      MAX_CENTS_PER_RUN: "150"
+      MODEL: google/veo-3.1-lite
+      ASPECT_RATIO: "9:16"
+      DURATION: "6"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Show the price
+        if: inputs.price_only
+        run: node scheduled-videos/scheduled-videos.mjs --price
+      - name: Make today's clips
+        if: ${{ !inputs.price_only }}
+        run: node scheduled-videos/scheduled-videos.mjs
+      - uses: actions/upload-artifact@v7
+        if: ${{ !inputs.price_only }}
+        with:
+          name: clips-${{ github.run_id }}
+          path: out/
+          if-no-files-found: ignore
