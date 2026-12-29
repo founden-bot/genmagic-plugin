@@ -2,7 +2,7 @@
 
 Generate AI video, images, editable SVGs, transparent cutouts, speech, music, and multi-asset media batches across 470+ models (Veo 3.1, Kling, Wan, Nano Banana, GPT Image, FLUX, Recraft, Lyria) from one hosted MCP server and one balance.
 
-One Streamable HTTP MCP connection and one routing skill. No Python dependencies, no local server, no background daemon, and no self-updater.
+One Streamable HTTP MCP connection and one skill. The skill applies only when you name GenMagic or have made it your media service; it does not take over general image, video or audio requests. No Python dependencies, no local server, no background daemon, and no self-updater.
 
 ## Install
 
@@ -21,9 +21,9 @@ Start a new session. Without `GENMAGIC_API_KEY`, Hermes does not start the `genm
 ## Examples
 
 - "List the current video models on GenMagic with their per-clip prices."
-- "Estimate the credit cost for 10 vertical 5-second product videos before running them."
-- "Generate a 16:9 product hero image with Nano Banana and remove the background."
-- "Start a batch of 6 product video clips from these image URLs and poll until ready."
+- "With GenMagic, estimate the cost of 10 vertical 5-second product videos before running them."
+- "Use GenMagic to make a 16:9 product hero image with Nano Banana and remove the background."
+- "Start a GenMagic batch of 6 product video clips from these image URLs and poll until ready."
 
 ## Tools
 
