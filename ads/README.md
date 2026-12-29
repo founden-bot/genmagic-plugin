@@ -4,6 +4,7 @@ Video ads for a business or a product, made from the chat.
 
 - **A finished ad.** Give a web address, a photo or two sentences. Your agent answers with one link: read every scene, hear the voice and see the price of the whole ad, free and without an account. One press films it and joins it with voice, music, captions, your logo and your contact details.
 - **Many versions to test.** Other openings, settings or shapes of the same product, made at once, with the total price first.
+- **The same ad with someone else in it.** Give the link to an ad you have and a picture of another presenter or product. The shots and the spoken words stay. Examples: https://genmagic.co/replace-person-in-video
 - **Product photos.** Your product in a new setting, or cut out on a clear background.
 - **A launch film.** Your live app or website, filmed from its real pages.
 
@@ -11,6 +12,7 @@ Video ads for a business or a product, made from the chat.
 
 - "Make a 30-second ad for https://example.com for Instagram."
 - "Here is a photo of my candle. Make a product video for TikTok."
+- "Here is our ad and a photo of Tom, who agreed. Make the same ad with Tom in it."
 - "Make six openings for this ad and tell me the price first."
 
 ## Connect
