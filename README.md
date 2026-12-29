@@ -1,5 +1,13 @@
 # GenMagic Plugin & Remote MCP Server (Claude, Cursor, Codex, Gemini CLI)
 
+## Try three versions of one short film
+
+[Open a notebook](https://colab.research.google.com/github/founden-bot/genmagic-plugin/blob/main/starters/studio-cuts/studio-cuts.ipynb) · [Use Python](starters/studio-cuts) · [Download the Claude skill](https://github.com/founden-bot/genmagic-plugin/releases/download/v2026.12.29-studio-cuts/genmagic-video-cuts.zip) · [Read the skill](skills/genmagic-video-cuts/SKILL.md)
+
+Price three different openings with the same middle and ending. The notebook starts with a live estimate without a key. Approve one clip first, then reuse the shared footage across the three edits.
+
+With [GenMagic connected to Claude](https://genmagic.co/claude?utm_source=github&utm_medium=plugin&utm_campaign=studio-cuts-claude), upload the skill ZIP or use the skill in this plugin. Try “Plan three 18-second pottery teasers. Change the opening, reuse the wheel and cup shots and show me the price before making any clips.”
+
 Generate **AI video** (Muse Video 2 [#1 LMArena, 1612 Elo], Wan 3.0, Seedance 2.6/2.5/2.0, Veo 3.1, HappyWan 45s, Runway Gen-4.5, Grok Imagine), **product & marketing images** (Nano Banana 2.1/Pro/3, GPT Image 2.6, FLUX 3.1, Seedream 5.5), **transparent background cutouts & editable SVG vectors** (Recraft), **voiceovers**, and **music** (Google Lyria 4 & 3) across **450+ live AI models** from one pay-as-you-go balance inside Claude.ai, Claude Desktop, Claude Code, Cursor, Codex, and Gemini CLI.
 
 ## Remote MCP Server

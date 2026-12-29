@@ -1,5 +1,13 @@
 # GenMagic Batch Video & Image API Starters + Live Cost Benchmarks
 
+## Try three versions of one short film
+
+[Open a notebook](https://colab.research.google.com/github/founden-bot/genmagic-plugin/blob/main/starters/studio-cuts/studio-cuts.ipynb) · [Use Python](studio-cuts) · [Download the Claude skill](https://github.com/founden-bot/genmagic-plugin/releases/download/v2026.12.29-studio-cuts/genmagic-video-cuts.zip) · [Read the skill](../skills/genmagic-video-cuts/SKILL.md)
+
+Price three different openings with the same middle and ending. The notebook starts with a live estimate without a key. Approve one clip first, then reuse the shared footage across the three edits.
+
+With [GenMagic connected to Claude](https://genmagic.co/claude?utm_source=github&utm_medium=plugin&utm_campaign=studio-cuts-claude), upload the skill ZIP or use the skill in this plugin. Try “Plan three 18-second pottery teasers. Change the opening, reuse the wheel and cup shots and show me the price before making any clips.”
+
 Production starter templates, runnable live cost-per-generation scripts, and setup guides across all **20+ live GenMagic Batch Video & Image API packages** (`genmagic@0.6.0` (npm) / `0.7.0` (PyPI), `genmagic-mcp@1.1.0`, `n8n-nodes-genmagic@0.3.0`, `genmagic-ai-provider@0.3.0`, `langchain-genmagic@1.2.0`, `crewai-genmagic@1.2.0`, `openai-agents-genmagic@1.2.0`, `claude-agent-sdk-genmagic@1.2.0`, `pydantic-ai-genmagic@1.1.0`, `google-adk-genmagic@1.2.0`, `mastra-genmagic@1.1.0`, `llamaindex-genmagic@1.1.0`, `agno-genmagic@1.1.0`, `genmagic-tanstack-ai@0.2.0`, `flowise-genmagic@1.1.0`, `directus-extension-genmagic@1.1.0`, `sanity-plugin-genmagic@1.1.0`, `genmagic-pi@0.2.0`, `comfyui-genmagic@1.2.1`, Zapier `1.0.6`, and Make.com).
 
 One API key (`GENMAGIC_API_KEY`) and one balance cover **479 live models** (37 video, 70 image/vector/cutout, music, speech, text):
