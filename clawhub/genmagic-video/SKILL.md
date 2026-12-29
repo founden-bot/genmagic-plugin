@@ -1,7 +1,7 @@
 ---
 name: genmagic-video
 description: "Make AI videos, images, music and speech with GenMagic: one clip, a batch of up to 100, or a new video every day on a schedule. Veo 3.1, Seedance 2.6, Wan 3.0, Muse Video 2, Nano Banana 3, FLUX 3 and more with one API key. The price is said first and nothing is made before the person agrees. Use when someone wants a video, short, reel, ad, product clip, picture, song or voice-over, or wants them made regularly."
-version: 1.0.0
+version: 1.0.1
 metadata:
   openclaw:
     requires:
@@ -24,11 +24,15 @@ GenMagic is a paid service with a prepaid balance. A result is charged when it i
 
 If `GENMAGIC_API_KEY` is not set, stop and tell the person: "This needs a GenMagic key. New accounts start with a little free credit: https://genmagic.co/get-api-key?utm_source=clawhub&utm_medium=skill". Never print the key or write it into a file.
 
+**What leaves this computer.** The words of a request and the addresses of its pictures go to genmagic.co, also when you only ask for a price, and from there to the maker of the model that films it. Nothing else is sent: no files, no other conversation. Say so before the first request, and leave out anything private the video does not need. How it is kept: https://genmagic.co/privacy
+
+For a whole video with a narrator, captions and music in it, use the skill `genmagic-shorts`.
+
 Send these headers with every call:
 
 ```
 Authorization: Bearer $GENMAGIC_API_KEY
-X-GenMagic-Client: clawhub-skill/1.0.0
+X-GenMagic-Client: clawhub-skill/1.0.1
 Content-Type: application/json
 ```
 
@@ -38,7 +42,7 @@ This starts nothing. The answer has `estimated_total_cents` and the account's `b
 
 ```bash
 curl -s -X POST https://genmagic.co/api/v1/batches \
-  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.0" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.1" -H "Content-Type: application/json" \
   -d '{"type":"video","model":"google/veo-3.1-lite","aspect_ratio":"9:16","duration":6,"items":[{"prompt":"Hand-pulled noodles, close up, natural sound"}],"estimate_only":true}'
 ```
 
@@ -51,11 +55,11 @@ Tell the person the price in dollars and what the balance still covers. Wait for
 
 ## 2. Make it
 
-The same body without `estimate_only`, with a ceiling a tenth above the price they agreed to, and a key of its own so that a retry is never paid twice:
+**Only after the person said yes to the price from step 1.** No yes, no request. The same body without `estimate_only`, with a ceiling a tenth above the price they agreed to, and a key of its own so that a retry is never paid twice:
 
 ```bash
 curl -s -X POST https://genmagic.co/api/v1/batches \
-  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.0" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.1" -H "Content-Type: application/json" \
   -H "Idempotency-Key: noodles-2026-12-29" \
   -d '{"type":"video","model":"google/veo-3.1-lite","aspect_ratio":"9:16","duration":6,"items":[{"prompt":"Hand-pulled noodles, close up, natural sound"}],"max_total_cents":50}'
 ```
@@ -63,7 +67,7 @@ curl -s -X POST https://genmagic.co/api/v1/batches \
 Then read it every 15 to 30 seconds until `status` is `completed` or `cancelled`. Clips usually take one to five minutes. Each finished item has a `url`: send it to the person.
 
 ```bash
-curl -s https://genmagic.co/api/v1/batches/BATCH_ID -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.0"
+curl -s https://genmagic.co/api/v1/batches/BATCH_ID -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.1"
 ```
 
 `waiting_for_credit` means the balance ran out. The rest goes on by itself after a top-up at https://genmagic.co/pricing?utm_source=clawhub&utm_medium=skill
@@ -71,7 +75,7 @@ curl -s https://genmagic.co/api/v1/batches/BATCH_ID -H "Authorization: Bearer $G
 ## 3. Every day, or every week
 
 1. Price one run as in step 1. Tell the person what a month costs: times 30 for every day, times 22 for weekdays, times 4.3 for once a week.
-2. Once they agree to that price for every run, save one automation, in their time zone. Its text says what to make, the ceiling, and what to do when credit is short:
+2. Every later run spends money without asking again. So say that in these words, and save the automation only after a clear yes to the price of each run and of the month. Its text says what to make, the ceiling, and what to do when credit is short. They can stop it whenever they like: tell them how.
 
 ```bash
 openclaw automations create "0 9 * * *" \
@@ -85,17 +89,33 @@ Work out the month without an agent: https://genmagic.co/grok-bot?utm_source=cla
 
 ## Music and speech
 
-These answer at once with the audio file; its type is in the `content-type` header. `X-Cost-Cents` says what it cost. Read the price in the model list (`category=audio`) and say it first.
+The same order here: price, agreement, then make.
+
+**Say the price.** This makes nothing and costs nothing. `per_call_cents` is the price of one song; speech is priced by the minute.
 
 ```bash
-curl -s https://genmagic.co/api/v1/audio/music \
-  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.0" -H "Content-Type: application/json" \
-  -d '{"prompt":"Warm lo-fi beat for a cooking video, no vocals"}' -o music.mp3 -D headers.txt
-
-curl -s https://genmagic.co/api/v1/audio/speech \
-  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.0" -H "Content-Type: application/json" \
-  -d '{"input":"Welcome back to the kitchen."}' -o voice.wav -D headers.txt
+curl -s -X POST https://genmagic.co/api/v1/estimate \
+  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.1" -H "Content-Type: application/json" \
+  -d '{"model":"google/lyria-4"}'
 ```
+
+The other models: `curl -s 'https://genmagic.co/api/v1/models?category=audio'`.
+
+**Make it, only after they said yes.** The ceiling refuses the request when it would cost more. The answer is the audio itself, saved in a new folder so that nothing is overwritten:
+
+```bash
+OUT=$(mktemp -d) && curl -s https://genmagic.co/api/v1/audio/music \
+  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.1" -H "Content-Type: application/json" \
+  -d '{"model":"google/lyria-4","prompt":"Warm lo-fi beat for a cooking video, no vocals","max_cost_cents":17}' -o "$OUT/music" -D "$OUT/headers" && cat "$OUT/headers"
+```
+
+```bash
+OUT=$(mktemp -d) && curl -s https://genmagic.co/api/v1/audio/speech \
+  -H "Authorization: Bearer $GENMAGIC_API_KEY" -H "X-GenMagic-Client: clawhub-skill/1.0.1" -H "Content-Type: application/json" \
+  -d '{"input":"Welcome back to the kitchen.","max_cost_cents":5}' -o "$OUT/speech" -D "$OUT/headers" && cat "$OUT/headers"
+```
+
+`content-type` in the headers says what kind of file it is, and `X-Cost-Cents` what it cost. An answer in JSON is a refusal: read its `error.message`.
 
 ## Good to know
 
