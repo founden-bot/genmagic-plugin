@@ -9,7 +9,7 @@ Run **Google Lyria 3 Pro** ($0.12/full song) and **Google Lyria 3 Clip** ($0.06/
 | `google/lyria-3-clip-preview` | 30 seconds | **$0.06** | 83 clips | https://genmagic.co/pay-as-you-go/lyria |
 | `google/lyria-3-pro-preview` | Full song | **$0.12** | 41 full songs | https://genmagic.co/pay-as-you-go/lyria |
 
-Credits start at $5, never expire, and failed jobs are billed $0.
+Credits start at $5, are valid for 12 months, and failed jobs are billed $0.
 
 ## cURL Example
 

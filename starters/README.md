@@ -19,7 +19,7 @@ One API key (`GENMAGIC_API_KEY`) and one balance cover **479 live models** (37 v
 - **Hard server-side spend cap:** pass `max_total_cents` and GenMagic refuses the batch before starting any clip if the quote exceeds your budget.
 - **Zero polling loops required:** pass `webhook_url` to receive one signed Standard Webhook when all clips settle, or poll `GET /api/v1/batches/{id}`.
 - **Zero charge on failed renders:** failed items retry once automatically and cost `$0` if they still fail.
-- **Scale from 12 to 100 items per batch:** 1 to 12 items per batch on pay-as-you-go (top-ups from `$5` never expire), or **up to 100 items per batch** on any monthly plan (`Pro $18/mo -> $20 credit`, `Studio $49/mo -> $55 credit`, `Team & Agency $149/mo -> $167 credit`, or Annual with 2 months free).
+- **Scale from 12 to 100 items per batch:** 1 to 12 items per batch on pay-as-you-go (top-ups from `$5` are valid for 12 months), or **up to 100 items per batch** on any monthly plan (`Pro $18/mo -> $20 credit`, `Studio $49/mo -> $55 credit`, `Team & Agency $149/mo -> $167 credit`, or Annual with 2 months free).
 
 > Get an instant API key with **$0.50 free verified starter credit** (no card required): [genmagic.co/get-api-key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=starter-kit&utm_campaign=batch-video-starters)
 
@@ -84,7 +84,7 @@ Live catalog JSON (no auth): `GET https://genmagic.co/api/v1/models` · Full tab
 ## Billing, Plans & Unit Economics
 
 - **Free starter credit:** `$0.50` once your email is verified (no card required).
-- **Pay-as-you-go top-ups:** `$5` to `$1,000` one-time credit packs that never expire, with automatic VAT/tax-ID PDF invoices ([pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=starter-kit)).
+- **Pay-as-you-go top-ups:** `$5` to `$1,000` one-time credit packs, valid for 12 months, with automatic VAT/tax-ID PDF invoices ([pricing](https://genmagic.co/pricing?utm_source=github&utm_medium=starter-kit)).
 - **Monthly & Annual API Plans (+12% bonus credit + 100-item Batch unlock + up to 25 free team seats):**
   - **Pro:** `$18/mo` (`$20` credit) or `$180/yr` (`$216` upfront credit for 12 months)
   - **Studio:** `$49/mo` (`$55` credit) or `$490/yr` (`$588` upfront credit for 12 months)

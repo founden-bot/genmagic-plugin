@@ -42,7 +42,7 @@ Start a new session. Without `GENMAGIC_API_KEY`, Hermes does not start the `genm
 | `mcp__genmagic__generate_music` | Generate an original music track | Pay-per-output |
 | `mcp__genmagic__generate_text` | Generate copy, code, or structured text | Pay-per-output |
 
-Pay-as-you-go credit top-ups start at $5 and never expire, or use a monthly/annual plan ([pricing](https://genmagic.co/pricing?utm_source=hermes&utm_medium=readme)).
+Pay-as-you-go credit top-ups start at $5 and are valid for 12 months, or use a monthly/annual plan ([pricing](https://genmagic.co/pricing?utm_source=hermes&utm_medium=readme)).
 
 ## Disclosure
 

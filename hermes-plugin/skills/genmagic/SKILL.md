@@ -13,7 +13,7 @@ GenMagic provides one hosted MCP server (`https://genmagic.co/api/mcp`) covering
 
 ## Prerequisites
 
-This plugin enabled and `GENMAGIC_API_KEY` set in the active profile's `.env`. Without the key Hermes does not start the `genmagic` MCP server and these tools are absent: tell the user to create a key at https://genmagic.co/get-api-key?utm_source=hermes&utm_medium=skill (pay-as-you-go top-ups start at $5 and never expire). Never ask the user to paste an API key in chat.
+This plugin enabled and `GENMAGIC_API_KEY` set in the active profile's `.env`. Without the key Hermes does not start the `genmagic` MCP server and these tools are absent: tell the user to create a key at https://genmagic.co/get-api-key?utm_source=hermes&utm_medium=skill (pay-as-you-go top-ups start at $5 and are valid for 12 months). Never ask the user to paste an API key in chat.
 
 ## Choosing the right tool
 

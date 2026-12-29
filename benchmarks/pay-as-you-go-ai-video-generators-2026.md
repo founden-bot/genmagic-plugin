@@ -1,6 +1,6 @@
 # Pay-As-You-Go AI Video Generators Without a Subscription (December 2026)
 
-Verified live per-second and per-clip rates from `https://genmagic.co/api/v1/models?category=video` (updated Dec 14, 2026). All models run from one non-expiring balance starting at $5, with $0 billed on failed renders.
+Verified live per-second and per-clip rates from `https://genmagic.co/api/v1/models?category=video` (updated Dec 14, 2026). All models run from one balance starting at $5, with $0 billed on failed renders.
 
 | Model | Live Rate (USD/s) | Example 5s Clip | Max Resolution | Audio | Pay-As-You-Go Hub |
 |---|---:|---:|---|---|---|
@@ -17,7 +17,7 @@ Verified live per-second and per-clip rates from `https://genmagic.co/api/v1/mod
 
 ## Subscription vs Pay-Per-Clip Summary
 
-- **GenMagic (https://genmagic.co/pay-as-you-go-ai-video-generator)**: Browser studio + OpenAI-compatible API + MCP server (`genmagic-mcp`). Minimum top-up $5, credits never expire, 460+ live models.
+- **GenMagic (https://genmagic.co/pay-as-you-go-ai-video-generator)**: Browser studio + OpenAI-compatible API + MCP server (`genmagic-mcp`). Minimum top-up $5, credits are valid for 12 months, 460+ live models.
 - **Runway**: Monthly subscriptions ($15 to $95/mo) reset unused credits every billing cycle.
 - **fal.ai / Replicate**: API-first developer platforms billed per unit or GPU-second without an integrated consumer studio.
 - **PixVerse / Kling**: Freemium tiers with expiring monthly credit allocations.

@@ -4,7 +4,7 @@ Drop-in starter for teams already using the official `openai` Python or Node SDK
 
 ## Why this pattern works in production
 - **Zero SDK rewrite for text & images:** point the official `openai` client at `https://genmagic.co/api/v1` for `/v1/chat/completions` and `/v1/images/generations`.
-- **Up to 100 videos or images in one request (`POST /api/v1/batches`):** 1-12 items on pay-as-you-go (from $5, credit never expires) and up to 100 items on any monthly plan (Pro $18/mo for $20/mo credit + bonus Auto Top-Up refills).
+- **Up to 100 videos or images in one request (`POST /api/v1/batches`):** 1-12 items on pay-as-you-go (from $5, credit is valid for 12 months) and up to 100 items on any monthly plan (Pro $18/mo for $20/mo credit + bonus Auto Top-Up refills).
 - **Dry-run cost quote before spending $0.01:** send `estimate_only: true` to read exact `estimated_total_cents`, `balance_cents`, and `covered`.
 - **Hard server-side budget guard:** send `max_total_cents` and GenMagic refuses the batch with HTTP 400 (`price_above_max`) before starting any clip if the quote exceeds your cap.
 - **Zero charge on failed items:** failed clips retry automatically and cost $0 if they still fail.

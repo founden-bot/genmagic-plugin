@@ -1,6 +1,6 @@
 # Pay-As-You-Go AI Video, Image & Music Model Price Matrix (Dec 27, 2026 — No Monthly Subscriptions)
 
-Live per-second, per-image, and per-song pricing verified from [GenMagic's live model catalog](https://genmagic.co/api/v1/models) (483 served models on one non-expiring pay-as-you-go balance starting at **$5**, **$0.50 free verified welcome credit**, **$0 charged on failed renders**).
+Live per-second, per-image, and per-song pricing verified from [GenMagic's live model catalog](https://genmagic.co/api/v1/models) (483 served models on one pay-as-you-go balance starting at **$5**, **$0.50 free verified welcome credit**, **$0 charged on failed renders**).
 
 ## 1. Live AI Video Model Pricing (Pay Per Clip, No Subscription)
 

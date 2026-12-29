@@ -7,7 +7,7 @@ Re-rendering a Remotion composition never double-charges: every asset is hashed 
 ## Why Remotion teams use GenMagic
 
 - **One API key, all media modalities**: Call `meta/muse-video-2`, `google/veo-3.1-lite`, `alibaba/wan-3.0`, `alibaba/happywan` (up to 45s), `bytedance/seedance-2.6`, `google/gemini-nano-banana-3`, `meta/muse-image-2`, `recraft/remove-background`, `openai/gpt-audio-mini` (TTS), and `google/lyria-4` (music) from one OpenAI-compatible API.
-- **Pay per result from $5 (no subscription, credit never expires)**: Start with a $5 one-off top-up, and turn on **Auto Top-Up ($0 setup)** in your GenMagic API settings so CI/CD batch renders never stall mid-run on HTTP 402.
+- **Pay per result from $5 (no subscription, credit is valid for 12 months)**: Start with a $5 one-off top-up, and turn on **Auto Top-Up ($0 setup)** in your GenMagic API settings so CI/CD batch renders never stall mid-run on HTTP 402.
 - **Spend caps & dry-run estimates**: Run `POST /api/v1/batches` with `estimate_only: true` and `max_total_cents` before rendering 10 to 100 ad or social variants.
 
 ## Verified live pricing (per result)
@@ -113,11 +113,11 @@ npx remotion-genmagic sync scenes.json
 
 ## Plans & SaaS production scaling
 
-- **Pay-as-you-go from $5** (credit never expires, 12 items/batch) or **Pro ($18/mo), Studio ($49/mo), Agency ($149/mo)** for **up to 100 items per batch**, +11% to +12% built-in monthly credit, 25 free team seats, and VAT/tax-ID invoices: [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=npm&utm_medium=package&utm_campaign=remotion-genmagic).
+- **Pay-as-you-go from $5** (credit is valid for 12 months, 12 items/batch) or **Pro ($18/mo), Studio ($49/mo), Agency ($149/mo)** for **up to 100 items per batch**, +11% to +12% built-in monthly credit, 25 free team seats, and VAT/tax-ID invoices: [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=npm&utm_medium=package&utm_campaign=remotion-genmagic).
 - **SaaS & multi-tenant guide** (`customer` metering, Standard Webhooks, `max_cost_cents`, `fallback_model`): [genmagic.co/ai-video-api-for-saas](https://genmagic.co/ai-video-api-for-saas?utm_source=npm&utm_medium=package&utm_campaign=remotion-genmagic).
 
 ## Keep CI/CD renders running without HTTP 402
 
 1. Create an API key at [genmagic.co/get-api-key](https://genmagic.co/get-api-key?utm_source=npm&utm_medium=package&utm_campaign=remotion-genmagic).
-2. Add **$5 pay-as-you-go credit** (never expires, no subscription).
+2. Add **$5 pay-as-you-go credit** (valid for 12 months, no subscription).
 3. Enable **Auto Top-Up ($0 now)** in [API Settings](https://genmagic.co/app/settings#api-keys) so unattended GitHub Actions / Remotion Lambda jobs refill automatically before hitting HTTP 402.
