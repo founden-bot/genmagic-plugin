@@ -6,7 +6,7 @@ n8n, ready to make videos and pictures from the first start. It is n8n's own ima
 - one credential that every step already points to
 - four workflows you can open and run
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/n8n-with-ai-video?utm_medium=integration&utm_source=button&utm_campaign=n8n-with-ai-video)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/_7AtEL?utm_medium=integration&utm_source=button&utm_campaign=n8n-with-ai-video)
 
 ## The workflows
 
