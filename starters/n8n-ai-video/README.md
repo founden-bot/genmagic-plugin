@@ -41,7 +41,7 @@ Then open http://localhost:5678.
 | Variable | What it does |
 |---|---|
 | `GENMAGIC_API_KEY` | Your key. Read once, on the first start, and kept encrypted inside n8n after that |
-| `N8N_OWNER_EMAIL`, `N8N_OWNER_PASSWORD` | Your n8n sign-in, created on the first start so nobody else can claim your n8n. The password needs 8 characters, a number and a capital |
+| `N8N_OWNER_EMAIL`, `N8N_OWNER_PASSWORD` | Required. Your n8n sign-in, created on the first start so nobody else can claim your n8n. The password needs 8 characters, a number and a capital |
 | `N8N_ENCRYPTION_KEY` | Encrypts the credentials stored in n8n. Keep a copy: without it they cannot be read |
 | `N8N_WEBHOOK_URL` | The public address, for webhooks |
 | `GENERIC_TIMEZONE` | The time zone of your schedules |
@@ -50,6 +50,6 @@ Build with `--build-arg N8N_VERSION=3.7.6` to choose another version of n8n.
 
 ## What the first start does
 
-`start.sh` adds the node, the credential, the workflows and your account once, writes `.genmagic-ready` into the data folder, and never touches your n8n again. Delete or change any of it inside n8n. `N8N_UNVERIFIED_PACKAGES_ENABLED` is on because n8n 3 only loads nodes it has reviewed, and the newest version of the GenMagic node is waiting for that review.
+`start.sh` has n8n install the node, and `setup.mjs` creates your account, the credential and the workflows through n8n itself. It then writes `.genmagic-ready` into the data folder and never touches your n8n again. Delete or change any of it inside n8n. `N8N_UNVERIFIED_PACKAGES_ENABLED` is on because n8n 3 only loads nodes it has reviewed, and the newest version of the GenMagic node is waiting for that review.
 
 n8n is made by n8n GmbH and has its own [license](https://github.com/n8n-io/n8n/blob/master/LICENSE.md). This starter is made by [GenMagic](https://genmagic.co/n8n?utm_source=github&utm_medium=integration&utm_campaign=n8n-ai-video), which is not affiliated with n8n. The files here are MIT.

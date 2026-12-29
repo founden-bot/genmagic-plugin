@@ -1,6 +1,6 @@
 #!/bin/sh
-# Starts n8n. The first time only, it also adds the GenMagic node, its credential and the workflows in ./workflows.
-# After that nothing here touches your n8n again: edit, delete or update any of it inside n8n.
+# Starts n8n. The first time only, it also adds the GenMagic node, its credential, the workflows in ./workflows and
+# your account. After that nothing here touches your n8n again: edit, delete or update any of it inside n8n.
 set -e
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -19,33 +19,24 @@ fi
 mkdir -p "$DATA"
 
 if [ ! -f "$READY" ]; then
-  echo "First start: adding the GenMagic node and the workflows."
+  if [ -z "$N8N_OWNER_EMAIL" ] || [ -z "$N8N_OWNER_PASSWORD" ]; then
+    echo "Set N8N_OWNER_EMAIL and N8N_OWNER_PASSWORD first. Without them anyone who finds this address could take it over."
+    exit 1
+  fi
+  echo "First start: adding the GenMagic node, the workflows and your account. This takes a minute or two."
 
   # n8n reads this list at start and installs what is on it. It is set for the first start only, because n8n keeps
   # its Community nodes page read-only while the list is in charge.
   export N8N_COMMUNITY_PACKAGES_MANAGED_BY_ENV=true
   export N8N_COMMUNITY_PACKAGES="[{\"name\":\"n8n-nodes-genmagic\",\"version\":\"$NODE_VERSION\",\"checksum\":\"$NODE_CHECKSUM\"}]"
 
-  # One credential that every step already points to. Without a key it is saved empty: open it in n8n and paste yours.
-  # n8n encrypts it, and the file with the plain key is removed at once.
-  SEED="$(mktemp -d)"
-  node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify([{ id: "genmagic0000key1", name: "GenMagic", type: "genMagicApi", data: { apiKey: (process.env.GENMAGIC_API_KEY || "").trim() } }]), { mode: 0o600 })' "$SEED/credential.json"
-  n8n import:credentials --input="$SEED/credential.json" || echo "The credential was not added. Create it in n8n under Credentials."
-  rm -f "$SEED/credential.json"
-  rmdir "$SEED"
-
-  n8n import:workflow --separate --input="$HERE/workflows" || echo "The workflows were not added. Import them from https://github.com/founden-bot/genmagic-plugin/tree/main/starters/n8n-ai-video"
-
-  # Once n8n answers and the node is on disk: create the owner account, so nobody else can claim this n8n, and note that
-  # the first start is done. If that never happens, the next start tries again.
+  # The rest is done in n8n itself once it runs. If it does not get to the end, the next start tries again.
   (
-    until [ -f "$DATA/nodes/node_modules/n8n-nodes-genmagic/package.json" ]; do sleep 3; done
-    node "$HERE/owner.mjs"
-    touch "$READY"
+    if node "$HERE/setup.mjs"; then touch "$READY"; else echo "Not everything was added. Restart to try again."; fi
   ) &
 fi
 
-# The key lives in n8n's own encrypted store from here on, and the password only as a hash.
+# From here on the key is in n8n's own encrypted store, and the password only a hash there.
 unset GENMAGIC_API_KEY N8N_OWNER_PASSWORD
 
 if [ -x /docker-entrypoint.sh ]; then exec /docker-entrypoint.sh start; fi

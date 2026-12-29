@@ -3,7 +3,7 @@ ARG N8N_VERSION=3.7.6
 FROM n8nio/n8n:${N8N_VERSION}
 
 USER root
-COPY start.sh owner.mjs /opt/genmagic/
+COPY start.sh setup.mjs /opt/genmagic/
 COPY workflows /opt/genmagic/workflows
 RUN chmod 755 /opt/genmagic/start.sh && chmod -R a+rX /opt/genmagic
 
