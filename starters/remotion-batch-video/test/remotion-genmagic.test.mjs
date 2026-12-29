@@ -6,11 +6,14 @@ import path from "node:path";
 import {
   assetCacheKey,
   checkUsage,
+  createStoryboard,
+  estimateCost,
   generateImageAsset,
   generateMusicAsset,
   generateVideoAsset,
   generateVoiceoverAsset,
   GenMagicRemotionError,
+  joinClips,
   renderBatchAssets,
   syncSceneManifest,
 } from "../src/index.mjs";
@@ -132,6 +135,85 @@ test("generateImageAsset, generateVoiceoverAsset, generateMusicAsset, renderBatc
     const synced = await syncSceneManifest(manifestPath, { apiKey: "gm_test", outDir: tmp, fetch: mockFetch });
     assert.equal(synced.assets.hero.cached, true);
     assert.equal(synced.assets.vo.cached, true);
+  } finally {
+    await rm(tmp, { recursive: true, force: true });
+  }
+});
+
+test("estimateCost, createStoryboard, joinClips, and multi-tenant SaaS fields work cleanly", async () => {
+  const tmp = await mkdtemp(path.join(os.tmpdir(), "remotion-gm3-"));
+  const seen = [];
+  const mockFetch = async (url, init) => {
+    const u = String(url);
+    const body = init?.body ? JSON.parse(init.body) : null;
+    seen.push({ u, method: init?.method || "GET", body });
+    if (u.endsWith("/estimate")) {
+      return new Response(JSON.stringify({ model: body.model, per_call_cents: 23, total_cents: 230, count: body.count }), { status: 200 });
+    }
+    if (u.endsWith("/storyboards")) {
+      return new Response(JSON.stringify({ id: "sb_1", scenes: [{ index: 1 }, { index: 2 }] }), { status: 200 });
+    }
+    if (u.endsWith("/videos/join")) {
+      return new Response(JSON.stringify({ url: "https://cdn.example/joined.mp4", duration_seconds: 15 }), { status: 200 });
+    }
+    if (u === "https://cdn.example/joined.mp4") {
+      return new Response(Buffer.from("JOINED_MP4"), { status: 200 });
+    }
+    if (u.endsWith("/videos") && init?.method === "POST") {
+      return new Response(JSON.stringify({ id: "vid_saas", status: "completed", url: "https://cdn.example/saas.mp4" }), { status: 200 });
+    }
+    if (u === "https://cdn.example/saas.mp4") {
+      return new Response(Buffer.from("SAAS_MP4"), { status: 200 });
+    }
+    if (u.endsWith("/batches")) {
+      return new Response(JSON.stringify({ id: "bat_1", status: "queued", customer: body.customer }), { status: 200 });
+    }
+    throw new Error("Unexpected URL: " + u);
+  };
+
+  try {
+    const q = await estimateCost({ model: "meta/muse-video-2", duration: 5, count: 10 }, { apiKey: "gm_test", fetch: mockFetch });
+    assert.equal(q.total_cents, 230);
+
+    const sb = await createStoryboard({ brief: "3-scene product launch" }, { apiKey: "gm_test", fetch: mockFetch });
+    assert.equal(sb.id, "sb_1");
+
+    const joined = await joinClips(
+      { clips: ["https://cdn.example/a.mp4", "https://cdn.example/b.mp4"] },
+      { apiKey: "gm_test", outDir: tmp, download: true, fetch: mockFetch },
+    );
+    assert.equal(await readFile(joined.filePath, "utf8"), "JOINED_MP4");
+
+    const vid = await generateVideoAsset(
+      {
+        prompt: "product spin",
+        duration: 5,
+        customer: "tenant_acme",
+        webhook_url: "https://app.example/webhooks/genmagic",
+        max_cost_cents: 50,
+        fallback_model: "bytedance/seedance-2.0-mini",
+      },
+      { apiKey: "gm_test", outDir: tmp, fetch: mockFetch },
+    );
+    assert.equal(vid.cached, false);
+    const vidCall = seen.find((s) => s.u.endsWith("/videos") && s.method === "POST");
+    assert.equal(vidCall.body.customer, "tenant_acme");
+    assert.equal(vidCall.body.webhook_url, "https://app.example/webhooks/genmagic");
+    assert.equal(vidCall.body.max_cost_cents, 50);
+    assert.equal(vidCall.body.fallback_model, "bytedance/seedance-2.0-mini");
+
+    // Re-running with different webhook_url still hits local media cache
+    const cached = await generateVideoAsset(
+      { prompt: "product spin", duration: 5, webhook_url: "https://other.example/hook" },
+      { apiKey: "gm_test", outDir: tmp, fetch: mockFetch },
+    );
+    assert.equal(cached.cached, true);
+
+    const bat = await renderBatchAssets(
+      { items: [{ kind: "video", prompt: "x" }], customer: "tenant_acme", max_total_cents: 500 },
+      { apiKey: "gm_test", fetch: mockFetch },
+    );
+    assert.equal(bat.customer, "tenant_acme");
   } finally {
     await rm(tmp, { recursive: true, force: true });
   }
