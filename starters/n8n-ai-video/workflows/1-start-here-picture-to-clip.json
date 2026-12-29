@@ -1,0 +1,113 @@
+{
+  "id": "gmStart000000001",
+  "name": "Start here: a picture, then a clip",
+  "active": false,
+  "nodes": [
+    {
+      "id": "genmagic-note",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -260
+      ],
+      "parameters": {
+        "width": 760,
+        "height": 200,
+        "content": "## Start here\nPress **Execute workflow**. GenMagic makes a picture, then a 4-second clip with sound that opens on it.\n\nBoth fit inside the free credit of a new account. If a step asks for a key, open its credential **GenMagic** and paste yours from genmagic.co/get-api-key."
+      }
+    },
+    {
+      "id": "genmagic-start",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "genmagic-picture",
+      "name": "Picture",
+      "type": "n8n-nodes-genmagic.genMagic",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "resource": "image",
+        "operation": "generate",
+        "downloadFile": true,
+        "binaryPropertyName": "data",
+        "prompt": "A ceramic coffee cup on a wooden table by a window, soft morning light, steam rising, photo"
+      },
+      "credentials": {
+        "genMagicApi": {
+          "id": "genmagic0000key1",
+          "name": "GenMagic"
+        }
+      }
+    },
+    {
+      "id": "genmagic-clip",
+      "name": "Clip from the picture",
+      "type": "n8n-nodes-genmagic.genMagic",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "generate",
+        "waitForCompletion": true,
+        "maxWaitTime": 600,
+        "downloadFile": true,
+        "binaryPropertyName": "video",
+        "prompt": "The steam curls up from the cup while the camera moves slowly closer. Quiet room, birds outside.",
+        "options": {
+          "duration": 4,
+          "aspect_ratio": "16:9",
+          "openingImageUrl": "={{ $json.url }}"
+        }
+      },
+      "credentials": {
+        "genMagicApi": {
+          "id": "genmagic0000key1",
+          "name": "GenMagic"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Picture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Picture": {
+      "main": [
+        [
+          {
+            "node": "Clip from the picture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

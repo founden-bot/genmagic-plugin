@@ -1,0 +1,234 @@
+{
+  "id": "gmUgcAd000000003",
+  "name": "UGC video ad from a product photo",
+  "active": false,
+  "nodes": [
+    {
+      "id": "8c4e1b7a-3d2f-4a90-b6e5-2f1a9d0c5b01",
+      "name": "How to use it",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -260
+      ],
+      "parameters": {
+        "content": "## UGC video ad from a product photo\nA product photo in, a presenter holding it and a 6-second spoken clip out.\n\n1. Open any GenMagic node and choose your **GenMagic API** credential (a free key comes with a starter credit at genmagic.co/get-api-key).\n2. Change the product's name, photo URL, benefit and language in **Your product**.\n3. Select **Execute workflow**.\n\nThe clip takes one to five minutes to render. The presenter introduces the product: an AI person never speaks as a customer who used it.",
+        "height": 340,
+        "width": 380,
+        "color": 5
+      }
+    },
+    {
+      "id": "8c4e1b7a-3d2f-4a90-b6e5-2f1a9d0c5b02",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "8c4e1b7a-3d2f-4a90-b6e5-2f1a9d0c5b03",
+      "name": "Your product",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p1",
+              "name": "product_name",
+              "value": "LUMA facial serum",
+              "type": "string"
+            },
+            {
+              "id": "p2",
+              "name": "product_photo_url",
+              "value": "https://genmagic.co/examples/ugc/luma-serum-product.jpg",
+              "type": "string"
+            },
+            {
+              "id": "p3",
+              "name": "key_benefit",
+              "value": "a light serum for dry skin, two drops in the morning",
+              "type": "string"
+            },
+            {
+              "id": "p4",
+              "name": "language",
+              "value": "English",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8c4e1b7a-3d2f-4a90-b6e5-2f1a9d0c5b04",
+      "name": "Write the ad",
+      "type": "n8n-nodes-genmagic.genMagic",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "generate",
+        "textModel": "auto",
+        "prompt": "=Write a 6-second vertical UGC-style video ad for {{ $json.product_name }}: {{ $json.key_benefit }}. The line is spoken in {{ $json.language }}.\n\nThe person on screen is a presenter introducing the product. They never claim to have used it or describe their own results.\n\nReturn only JSON in this shape:\n{\"creator_photo_prompt\": \"a casual selfie-style smartphone photo of a presenter holding this exact product beside their face: who they are, the setting and the light, vertical framing. Keep the product and its label exactly as in the image.\", \"spoken_line\": \"one sentence of at most 16 words\", \"action\": \"what the presenter does while speaking, in one sentence\"}",
+        "options": {
+          "system": "You write short, natural ad scripts. Reply with JSON only, without code fences."
+        }
+      },
+      "credentials": {
+        "genMagicApi": {
+          "id": "genmagic0000key1",
+          "name": "GenMagic"
+        }
+      }
+    },
+    {
+      "id": "8c4e1b7a-3d2f-4a90-b6e5-2f1a9d0c5b05",
+      "name": "Read the ad",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const raw = String($input.first().json.text ?? '');\nconst start = raw.indexOf('{');\nconst end = raw.lastIndexOf('}');\nif (start < 0 || end <= start) throw new Error('The script did not come back as JSON: ' + raw.slice(0, 200));\nconst script = JSON.parse(raw.slice(start, end + 1));\nconst product = $('Your product').first().json;\nreturn [{ json: { ...script, product_name: product.product_name, product_photo_url: product.product_photo_url } }];"
+      }
+    },
+    {
+      "id": "8c4e1b7a-3d2f-4a90-b6e5-2f1a9d0c5b06",
+      "name": "Presenter photo",
+      "type": "n8n-nodes-genmagic.genMagic",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "image",
+        "operation": "generate",
+        "imageModel": "auto",
+        "prompt": "={{ $json.creator_photo_prompt }}",
+        "options": {
+          "size": "1024x1792",
+          "referenceImageUrl": "={{ $json.product_photo_url }}"
+        },
+        "downloadFile": true,
+        "binaryPropertyName": "photo"
+      },
+      "credentials": {
+        "genMagicApi": {
+          "id": "genmagic0000key1",
+          "name": "GenMagic"
+        }
+      }
+    },
+    {
+      "id": "8c4e1b7a-3d2f-4a90-b6e5-2f1a9d0c5b07",
+      "name": "Spoken clip",
+      "type": "n8n-nodes-genmagic.genMagic",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "generate",
+        "videoModel": "auto",
+        "prompt": "={{ $('Read the ad').item.json.action }} The presenter looks into the phone camera and says: \"{{ $('Read the ad').item.json.spoken_line }}\" Handheld selfie video, natural light.",
+        "options": {
+          "aspect_ratio": "9:16",
+          "duration": 6,
+          "resolution": "720p",
+          "generate_audio": true,
+          "openingImageUrl": "={{ $json.url }}"
+        },
+        "waitForCompletion": true,
+        "maxWaitTime": 600,
+        "downloadFile": true,
+        "binaryPropertyName": "video"
+      },
+      "credentials": {
+        "genMagicApi": {
+          "id": "genmagic0000key1",
+          "name": "GenMagic"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Your product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your product": {
+      "main": [
+        [
+          {
+            "node": "Write the ad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write the ad": {
+      "main": [
+        [
+          {
+            "node": "Read the ad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the ad": {
+      "main": [
+        [
+          {
+            "node": "Presenter photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Presenter photo": {
+      "main": [
+        [
+          {
+            "node": "Spoken clip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

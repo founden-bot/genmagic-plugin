@@ -1,0 +1,364 @@
+{
+  "id": "gmShort000000002",
+  "name": "A finished short every day: narrator, scenes, captions and music",
+  "active": false,
+  "nodes": [
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d01",
+      "name": "How to use it",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -440,
+        -320
+      ],
+      "parameters": {
+        "content": "## A finished short every day\nOne idea in, one finished vertical video out: script, narrator, filmed scenes, captions and music.\n\n1. Open **Make the short**, **Is it ready?** and **Title and script** and choose your **GenMagic API** credential in each (a free key comes with a starter credit at genmagic.co/get-api-key).\n2. Write your ideas in **Your shorts**, one on each line. A whole script works too: put it alone in the field, on one line, and it is read word for word.\n3. Select **Execute workflow**. The video is there after a minute or two, a longer one after a few. Activate the workflow for one every day.\n\nAs it comes it makes about 12 seconds at 480p, which the starter credit covers. For your channel, set **seconds** to 30 or more and **resolution** to 720p in **Your shorts**.\n\nAdd your YouTube, TikTok or Google Drive node after **The short**: the video is in its **data** field, with the title and the script beside it.",
+        "height": 460,
+        "width": 380,
+        "color": 5
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d02",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -100
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d03",
+      "name": "Every day",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d04",
+      "name": "Your shorts",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "ideas",
+              "value": "Why octopuses have three hearts\nHow the Romans kept food cold in summer\nWhy the sky turns green before some storms",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "seconds",
+              "value": 12,
+              "type": "number"
+            },
+            {
+              "id": "f6",
+              "name": "resolution",
+              "value": "480p",
+              "type": "string"
+            },
+            {
+              "id": "f3",
+              "name": "language",
+              "value": "English",
+              "type": "string"
+            },
+            {
+              "id": "f4",
+              "name": "aspect_ratio",
+              "value": "9:16",
+              "type": "string"
+            },
+            {
+              "id": "f5",
+              "name": "max_cost_cents",
+              "value": 300,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d05",
+      "name": "Make the short",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://genmagic.co/api/v1/shorts",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "genMagicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-GenMagic-Client",
+              "value": "n8n-workflow/1.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ prompt: $json.ideas.split('\\n').map((x) => x.trim()).filter(Boolean)[$now.ordinal % $json.ideas.split('\\n').filter((x) => x.trim()).length], duration: $json.seconds, resolution: $json.resolution, language: $json.language, aspect_ratio: $json.aspect_ratio, max_cost_cents: $json.max_cost_cents }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d06",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        700,
+        0
+      ],
+      "parameters": {
+        "amount": 45,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d07",
+      "name": "Is it ready?",
+      "type": "n8n-nodes-genmagic.genMagic",
+      "typeVersion": 2,
+      "position": [
+        920,
+        0
+      ],
+      "parameters": {
+        "resource": "video",
+        "operation": "get",
+        "videoId": "={{ $('Make the short').first().json.id }}",
+        "downloadFile": true,
+        "binaryPropertyName": "data"
+      },
+      "credentials": {
+        "genMagicApi": {
+          "id": "genmagic0000key1",
+          "name": "GenMagic"
+        }
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d08",
+      "name": "Finished?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1140,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "completed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d09",
+      "name": "Still going",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        220
+      ],
+      "parameters": {
+        "jsCode": "const s = $input.first().json;\nconst why = typeof s.error === 'string' ? s.error : s.error?.message;\nif (s.status === 'failed') throw new Error(why || 'The short could not be made.');\nif (s.waiting_for === 'credit') throw new Error('The balance does not cover the next scene. Add credit at genmagic.co/pricing: the short then goes on by itself and will be in your creations.');\nif (s.waiting_for) throw new Error('Something on your GenMagic account needs you. See genmagic.co/app/settings.');\nif ($runIndex > 60) throw new Error('This takes unusually long. The short goes on by itself and will be in your creations at genmagic.co.');\nreturn $input.all();"
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d0a",
+      "name": "Title and script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1380,
+        0
+      ],
+      "parameters": {
+        "url": "=https://genmagic.co/api/v1/shorts/{{ $('Make the short').first().json.id }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "genMagicApi",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "7c1f42a0-93b5-4e18-a6d2-5f0e8b7c9d0b",
+      "name": "The short",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const s = $input.first().json;\nreturn [{ json: { title: s.title, script: s.script, video_url: s.url, seconds: s.duration, cost_cents: s.cost_cents, id: s.id }, binary: $('Is it ready?').last().binary }];"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Your shorts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your shorts": {
+      "main": [
+        [
+          {
+            "node": "Make the short",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make the short": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Is it ready?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it ready?": {
+      "main": [
+        [
+          {
+            "node": "Finished?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day": {
+      "main": [
+        [
+          {
+            "node": "Your shorts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still going": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Title and script": {
+      "main": [
+        [
+          {
+            "node": "The short",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Finished?": {
+      "main": [
+        [
+          {
+            "node": "Title and script",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Still going",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

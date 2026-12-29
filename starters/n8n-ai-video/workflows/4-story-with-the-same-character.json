@@ -1,0 +1,244 @@
+{
+  "id": "gmStory000000004",
+  "name": "Story to video with the same character in every clip",
+  "active": false,
+  "nodes": [
+    {
+      "id": "5a7e10b1-60c2-4d3e-8f41-9b2c3d4e5f01",
+      "name": "How to use it",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        -280
+      ],
+      "parameters": {
+        "content": "## Story to video, same character in every clip\nA story and one picture in. Every scene is drawn first, then filmed from its own frame.\n\n1. Open **Draw the storyboard** and **Film every scene** and choose your **GenMagic API** credential in both (a free key comes with a starter credit at genmagic.co/get-api-key).\n2. Change the story, the character picture and the spending limit in **Your story**.\n3. Select **Execute workflow**.\n\nThe storyboard is made first and costs $0.10. If filming would cost more than **max_total_cents**, the workflow stops there and you still have the frames. Several people or a product in the picture? Empty **subject**. A photo of a real person? Set it to **person**.",
+        "height": 440,
+        "width": 380,
+        "color": 5
+      }
+    },
+    {
+      "id": "5a7e10b1-60c2-4d3e-8f41-9b2c3d4e5f02",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "5a7e10b1-60c2-4d3e-8f41-9b2c3d4e5f03",
+      "name": "Your story",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "story",
+              "value": "Ada finds a small broken robot in the rain, carries it home, mends it by lamplight, and it opens its eyes and says hello.",
+              "type": "string"
+            },
+            {
+              "id": "s2",
+              "name": "character_picture",
+              "value": "https://genmagic.co/examples/characters/inventor-sheet.jpg",
+              "type": "string"
+            },
+            {
+              "id": "s3",
+              "name": "subject",
+              "value": "character",
+              "type": "string"
+            },
+            {
+              "id": "s4",
+              "name": "scenes",
+              "value": 4,
+              "type": "number"
+            },
+            {
+              "id": "s5",
+              "name": "aspect_ratio",
+              "value": "9:16",
+              "type": "string"
+            },
+            {
+              "id": "s6",
+              "name": "seconds_per_clip",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "s7",
+              "name": "max_total_cents",
+              "value": 200,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5a7e10b1-60c2-4d3e-8f41-9b2c3d4e5f04",
+      "name": "Draw the storyboard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://genmagic.co/api/v1/storyboards",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "genMagicApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-GenMagic-Client",
+              "value": "n8n-workflow/1.0"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ prompt: $json.story, scenes: $json.scenes, aspect_ratio: $json.aspect_ratio, duration: $json.seconds_per_clip, images: $json.character_picture ? [$json.character_picture] : [], subject: $json.character_picture ? $json.subject : '' }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      }
+    },
+    {
+      "id": "5a7e10b1-60c2-4d3e-8f41-9b2c3d4e5f05",
+      "name": "Check the price",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const board = $input.first().json;\nconst cap = $('Your story').first().json.max_total_cents;\nconst price = board.batch_estimated_total_cents;\nconst usd = (cents) => (cents / 100).toFixed(2) + ' USD';\nif (!board.batch || !Number.isFinite(price)) throw new Error('The storyboard is drawn, but filming it could not be priced. Nothing was filmed. The frames are in the storyboard output.');\nif (!Number.isSafeInteger(cap) || cap <= 0) throw new Error('Set max_total_cents to a whole number of cents. Nothing was filmed.');\nif (price > cap) throw new Error('Filming these ' + board.scenes.length + ' scenes costs ' + usd(price) + ', above your limit of ' + usd(cap) + '. Nothing was filmed. The frames are in the storyboard output.');\nreturn [{ json: { title: board.title, frames: board.scenes.map((s) => s.image), films_cost_cents: price, max_total_cents: cap, batch: board.batch } }];"
+      }
+    },
+    {
+      "id": "5a7e10b1-60c2-4d3e-8f41-9b2c3d4e5f06",
+      "name": "Film every scene",
+      "type": "n8n-nodes-genmagic.genMagic",
+      "typeVersion": 2,
+      "position": [
+        940,
+        0
+      ],
+      "parameters": {
+        "resource": "batch",
+        "operation": "create",
+        "batchType": "video",
+        "batchVideoModel": "={{ $json.batch.model }}",
+        "itemsJson": "={{ JSON.stringify($json.batch.items) }}",
+        "estimateOnly": false,
+        "waitForCompletion": true,
+        "maxWaitTime": 900,
+        "options": {
+          "name": "={{ $json.title }}",
+          "aspect_ratio": "={{ $json.batch.aspect_ratio }}",
+          "duration": "={{ $json.batch.duration }}",
+          "resolution": "={{ $json.batch.resolution }}",
+          "generate_audio": "={{ $json.batch.generate_audio }}",
+          "max_total_cents": "={{ $json.max_total_cents }}"
+        }
+      },
+      "credentials": {
+        "genMagicApi": {
+          "id": "genmagic0000key1",
+          "name": "GenMagic"
+        }
+      }
+    },
+    {
+      "id": "5a7e10b1-60c2-4d3e-8f41-9b2c3d4e5f07",
+      "name": "The clips",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const board = $('Draw the storyboard').first().json;\nconst film = $input.first().json;\nreturn board.scenes.map((s) => {\n  const clip = (film.items ?? []).find((i) => i.custom_id === s.id) ?? {};\n  return { json: { story: board.title, scene: s.name, frame: s.image, video_url: clip.url ?? null, status: clip.status ?? film.status, error: clip.error ?? null, cost_cents: clip.cost_cents ?? null, batch_id: film.id } };\n});"
+      }
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Your story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your story": {
+      "main": [
+        [
+          {
+            "node": "Draw the storyboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draw the storyboard": {
+      "main": [
+        [
+          {
+            "node": "Check the price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check the price": {
+      "main": [
+        [
+          {
+            "node": "Film every scene",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Film every scene": {
+      "main": [
+        [
+          {
+            "node": "The clips",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
