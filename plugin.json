@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "genmagic",
-  "version": "1.1.0",
-  "description": "Images, video clips, speech and music for your project from 90+ AI media models (Veo, Nano Banana, GPT Image, FLUX and more) through GenMagic's MCP server, with each model's price shown first.",
+  "version": "1.3.0",
+  "description": "Make AI images, video clips, voiceovers and music for your project with GenMagic. Every price is shown before anything is made, 100 clips can go in one batch, and a clip a day can run on a schedule with a spending ceiling.",
   "author": {
     "name": "GenMagic",
     "email": "hello@genmagic.co",
@@ -11,20 +11,46 @@
   "homepage": "https://genmagic.co/mcp?utm_source=agent-plugin&utm_medium=plugin",
   "repository": "https://github.com/founden-bot/genmagic-plugin",
   "license": "MIT",
-  "keywords": ["image generation", "video generation", "text to speech", "music generation", "ai video", "ai image", "veo", "kling", "flux", "assets", "icons", "mcp"],
+  "keywords": [
+    "image generation",
+    "ai image",
+    "hero image",
+    "product photo",
+    "background removal",
+    "video generation",
+    "ai video",
+    "video api",
+    "product video",
+    "launch video",
+    "text to speech",
+    "voiceover",
+    "music generation",
+    "batch video",
+    "scheduled videos",
+    "veo",
+    "seedance",
+    "wan",
+    "kling",
+    "flux",
+    "genmagic"
+  ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "GenMagic",
-        "shortDescription": "Images, video, speech and music from 90+ AI media models",
-        "longDescription": "One pay-as-you-go balance for 450+ AI models. Your agent can make images, video clips with sound, voiceovers and music for your project, and each model's price is shown before it runs.",
+        "shortDescription": "AI images, video, speech and music, with the price first",
+        "longDescription": "One pay-as-you-go balance for images, video clips with sound, voiceovers and music. Your agent shows each price before it makes anything, and can plan a clip a day with a ceiling on every run.",
         "developerName": "GenMagic",
         "category": "Productivity",
-        "capabilities": ["Interactive"],
+        "capabilities": [
+          "Interactive"
+        ],
         "websiteURL": "https://genmagic.co",
         "privacyPolicyURL": "https://genmagic.co/legal/privacy",
         "termsOfServiceURL": "https://genmagic.co/legal/terms",
-        "defaultPrompt": ["Make a hero image for this project with GenMagic"],
+        "defaultPrompt": [
+          "Make a hero image for this project with GenMagic"
+        ],
         "logo": "./assets/logo.svg"
       }
     }
