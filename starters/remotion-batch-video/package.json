@@ -1,7 +1,7 @@
 {
   "name": "remotion-genmagic",
-  "version": "1.0.0",
-  "description": "Generate and cache AI video B-roll (Muse Video 2, Veo 3.1, Wan 3.0, HappyWan, Seedance 2.6), product images (Nano Banana 3, Muse Image 2), voiceovers, music (Lyria 4), and 100-item batches directly into Remotion public/ using one pay-as-you-go GenMagic API key.",
+  "version": "1.1.0",
+  "description": "Generate and cache AI video B-roll (Muse Video 2, Veo 3.1, Wan 3.0, HappyWan, Seedance 2.6), product images (Nano Banana 3, Muse Image 2), voiceovers, music (Lyria 4), $0 dry-run estimates, consistent storyboards, free MP4 clip joins, and 100-item SaaS batches into Remotion public/ on one GenMagic API key.",
   "type": "module",
   "main": "./src/index.mjs",
   "exports": {
