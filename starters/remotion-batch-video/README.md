@@ -71,14 +71,20 @@ const soundtrack = await generateMusicAsset({
 // into your Remotion <OffthreadVideo src={staticFile(broll.staticPath)} /> and <Audio /> layers.
 ```
 
-## Batch estimate & spend cap (up to 100 variants)
+## Batch estimate, multi-tenant SaaS metering & free clip joining (v1.1.0)
 
 ```js
-import { renderBatchAssets } from "remotion-genmagic";
+import { estimateCost, renderBatchAssets, joinClips } from "remotion-genmagic";
 
-// 1. Dry-run cost estimate ($0 charged)
-const quote = await renderBatchAssets({
-  estimate_only: true,
+// 1. $0 dry-run quote before spending a cent
+const perClip = await estimateCost({ model: "meta/muse-video-2", duration: 5, count: 20 });
+
+// 2. Dry-run batch quote, then submit up to 100 items on Studio/Agency plans (12 PAYG)
+//    with per-customer spend metering and a hard max_total_cents cap
+const batch = await renderBatchAssets({
+  customer: "tenant_acme",
+  max_total_cents: 500,
+  webhook_url: "https://your-saas.example/webhooks/genmagic",
   items: [
     { kind: "video", model: "meta/muse-video-2", prompt: "Hook 1: sunrise city skyline drone", duration: 5 },
     { kind: "video", model: "google/veo-3.1-lite", prompt: "Hook 2: hands unboxing sleek product", duration: 4, generate_audio: true },
@@ -86,11 +92,11 @@ const quote = await renderBatchAssets({
   ],
 });
 
-// 2. Submit with a strict $5.00 budget guard
-const batch = await renderBatchAssets({
-  max_total_cents: 500,
-  items: quote.items || [],
-});
+// 3. Stitch finished MP4 URLs on GenMagic for $0 and cache locally for staticFile()
+const joined = await joinClips(
+  { clips: ["https://cdn.example/shot1.mp4", "https://cdn.example/shot2.mp4"] },
+  { download: true },
+);
 ```
 
 ## CLI commands
@@ -98,9 +104,17 @@ const batch = await renderBatchAssets({
 ```bash
 npx remotion-genmagic models video
 npx remotion-genmagic usage
+npx remotion-genmagic quote meta/muse-video-2 5 20
 npx remotion-genmagic estimate batch.json
+npx remotion-genmagic storyboard brief.json
+npx remotion-genmagic join join.json
 npx remotion-genmagic sync scenes.json
 ```
+
+## Plans & SaaS production scaling
+
+- **Pay-as-you-go from $5** (credit never expires, 12 items/batch) or **Pro ($18/mo), Studio ($49/mo), Agency ($149/mo)** for **up to 100 items per batch**, +11% to +12% built-in monthly credit, 25 free team seats, and VAT/tax-ID invoices: [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=npm&utm_medium=package&utm_campaign=remotion-genmagic).
+- **SaaS & multi-tenant guide** (`customer` metering, Standard Webhooks, `max_cost_cents`, `fallback_model`): [genmagic.co/ai-video-api-for-saas](https://genmagic.co/ai-video-api-for-saas?utm_source=npm&utm_medium=package&utm_campaign=remotion-genmagic).
 
 ## Keep CI/CD renders running without HTTP 402
 
