@@ -8,6 +8,10 @@ Price three different openings with the same middle and ending. The notebook sta
 
 With [GenMagic connected to Claude](https://genmagic.co/claude?utm_source=github&utm_medium=plugin&utm_campaign=studio-cuts-claude), upload the skill ZIP or use the skill in this plugin. Try “Plan three 18-second pottery teasers. Change the opening, reuse the wheel and cup shots and show me the price before making any clips.”
 
+## Only making ads?
+
+[GenMagic Ads](ads) is a plugin of its own with 18 tools instead of the whole set. Give it a web address, a photo or two sentences, and your agent answers with a link to the whole ad: every scene, the voice and the full price, free to look at. Server: `https://genmagic.co/api/mcp/ads`. Claude Code: `claude plugin install genmagic-ads@genmagic-media`.
+
 ## Videos on a schedule
 
 A daily short, product clips every Monday, new ad versions each week. You see the price of a month before anything is saved, every run has a ceiling, and a run that fires twice is paid once.

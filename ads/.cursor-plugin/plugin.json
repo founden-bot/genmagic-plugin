@@ -1,0 +1,29 @@
+{
+  "name": "genmagic-ads",
+  "displayName": "GenMagic Ads",
+  "version": "1.0.0",
+  "description": "Video ads for a business or a product, from its web address or one photo: a finished ad with scenes, voice, music and logo, or many versions of a shot to test. Every price is shown before anything is made.",
+  "author": {
+    "name": "GenMagic",
+    "email": "hello@genmagic.co"
+  },
+  "homepage": "https://genmagic.co/ai-commercial-generator",
+  "repository": "https://github.com/founden-bot/genmagic-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ads",
+    "video ads",
+    "ad maker",
+    "commercial",
+    "product video",
+    "product photos",
+    "ugc",
+    "tiktok ads",
+    "meta ads",
+    "ecommerce",
+    "marketing",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg",
+  "mcpServers": "./mcp.json"
+}

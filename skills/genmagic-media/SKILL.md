@@ -1,7 +1,7 @@
 ---
 name: genmagic-media
 description: Use when the project needs a real image, editable SVG vector, transparent background cutout, icon, logo, illustration, short video clip, voiceover or music track (a hero image, an app icon, a product shot, a demo clip, a sound): generate it with the GenMagic MCP tools instead of leaving a placeholder.
-version: 1.0.2
+version: 1.1.0
 author: GenMagic <hello@genmagic.co>
 license: MIT
 triggers:
@@ -28,6 +28,9 @@ gives these tools:
 - `create_video` then `get_video`: a clip is a job. `create_video` returns an id at once and charges nothing;
   `get_video` returns the clip when it is ready and charges once, on completion.
 - `generate_text`: text, code, an SVG graphic or a web page from any text model.
+- `make_finished_video`: for a whole video and not one clip (an ad, product videos, a short film, a narrated video, a music video, a lesson). It answers
+  with one link: the person sees all of it and its full price first, free, and one press makes it. No sign-in needed.
+- `make_picture_book`: a children's story in, an illustrated book out, by the same kind of link.
 
 How to use them well:
 

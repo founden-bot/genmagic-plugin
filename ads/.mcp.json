@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "genmagic-ads": {
+      "type": "http",
+      "url": "https://genmagic.co/api/mcp/ads"
+    }
+  }
+}

@@ -9,6 +9,11 @@
     {
       "name": "genmagic",
       "source": "./"
+    },
+    {
+      "name": "genmagic-ads",
+      "source": "./ads",
+      "description": "Video ads for a business or a product, from its web address or one photo: a finished ad with scenes, voice, music and logo, or many versions of a shot to test. Every price is shown before anything is made."
     }
   ]
 }
