@@ -3,21 +3,27 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import {
   checkUsage,
+  createStoryboard,
+  estimateCost,
+  joinClips,
   listModels,
   renderBatchAssets,
   syncSceneManifest,
 } from "../src/index.mjs";
 
-const [cmd, arg] = process.argv.slice(2);
+const [cmd, arg, arg2, arg3] = process.argv.slice(2);
 
 function printHelp() {
   console.log(`remotion-genmagic CLI
 
 Usage:
-  remotion-genmagic models [video|image|audio|text]   List live models and USD pricing
-  remotion-genmagic usage                             Check credit balance & Auto Top-Up status
-  remotion-genmagic estimate <batch.json>             Dry-run cost estimate for a batch (estimate_only: true)
-  remotion-genmagic sync <scenes.json>                Generate & cache missing assets into public/genmagic/
+  remotion-genmagic models [video|image|audio|text]       List live models and USD pricing
+  remotion-genmagic usage                                 Check credit balance & Auto Top-Up status
+  remotion-genmagic quote <model> [seconds] [count]       $0 dry-run quote via POST /api/v1/estimate
+  remotion-genmagic estimate <batch.json>                 Dry-run cost estimate for a batch (estimate_only: true)
+  remotion-genmagic storyboard <brief.json>               Plan consistent multi-scene storyboard (/api/v1/storyboards)
+  remotion-genmagic join <join.json>                      Free MP4 clip join + optional voiceover (/api/v1/videos/join)
+  remotion-genmagic sync <scenes.json>                    Generate & cache missing assets into public/genmagic/
 
 Environment:
   GENMAGIC_API_KEY   Create a key at https://genmagic.co/get-api-key ($5 pay-as-you-go, no subscription)
@@ -43,10 +49,34 @@ async function main() {
     console.log(JSON.stringify(u, null, 2));
     return;
   }
+  if (cmd === "quote") {
+    if (!arg) throw new Error("Pass a model id: remotion-genmagic quote meta/muse-video-2 5 10");
+    const res = await estimateCost({
+      model: arg,
+      ...(arg2 ? { duration: Number(arg2) } : {}),
+      ...(arg3 ? { count: Number(arg3) } : {}),
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
   if (cmd === "estimate") {
     if (!arg) throw new Error("Pass a JSON batch file: remotion-genmagic estimate batch.json");
     const spec = JSON.parse(await readFile(path.resolve(arg), "utf8"));
     const res = await renderBatchAssets({ ...spec, estimate_only: true });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+  if (cmd === "storyboard") {
+    if (!arg) throw new Error("Pass a storyboard JSON file: remotion-genmagic storyboard brief.json");
+    const spec = JSON.parse(await readFile(path.resolve(arg), "utf8"));
+    const res = await createStoryboard(spec);
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+  if (cmd === "join") {
+    if (!arg) throw new Error("Pass a join JSON file: remotion-genmagic join join.json");
+    const spec = JSON.parse(await readFile(path.resolve(arg), "utf8"));
+    const res = await joinClips(spec);
     console.log(JSON.stringify(res, null, 2));
     return;
   }
