@@ -19,6 +19,11 @@
       "name": "genmagic-shorts",
       "source": "./shorts",
       "description": "Finished vertical shorts from one idea, an article or a script: filmed scenes, a narrator, captions and music in one video of 10 to 90 seconds. Once, or one every day. Every price is shown before anything is made."
+    },
+    {
+      "name": "genmagic-music",
+      "source": "./music",
+      "description": "Whole songs from an idea or your own lyrics, sung word for word, plus instrumentals, jingles, cover art and the music video of the full song. Paid per song, the price said first."
     }
   ]
 }

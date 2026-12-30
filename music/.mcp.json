@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "genmagic-music": {
+      "type": "http",
+      "url": "https://genmagic.co/api/mcp/music"
+    }
+  }
+}

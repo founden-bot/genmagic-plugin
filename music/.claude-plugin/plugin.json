@@ -1,0 +1,25 @@
+{
+  "name": "genmagic-music",
+  "version": "1.0.0",
+  "description": "Whole songs from an idea or your own lyrics, sung word for word, plus instrumentals, jingles, cover art and the music video of the full song. Paid per song, no subscription, the price said first.",
+  "author": {
+    "name": "GenMagic",
+    "email": "hello@genmagic.co"
+  },
+  "homepage": "https://genmagic.co/lyrics-to-song",
+  "repository": "https://github.com/founden-bot/genmagic-plugin",
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "song",
+    "song generator",
+    "lyrics",
+    "ai music",
+    "jingle",
+    "instrumental",
+    "background music",
+    "music video",
+    "cover art",
+    "mcp"
+  ]
+}
