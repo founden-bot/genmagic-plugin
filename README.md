@@ -47,7 +47,7 @@ Generate **AI video** (Muse Video 2 [#1 LMArena, 1612 Elo], Wan 3.0, Seedance 2.
 - **Claude.ai / Claude Desktop:** [Add GenMagic to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=GenMagic&connectorUrl=https%3A%2F%2Fgenmagic.co%2Fapi%2Fmcp%2Fconnect) opens the form with the name and address filled in. Check them, choose **Add**, then **Connect**. By hand: **Customize > Connectors > + Add > Add custom connector** and paste `https://genmagic.co/api/mcp/connect`.
 - **Codex:** `codex plugin marketplace add https://github.com/founden-bot/genmagic-plugin.git`, then install GenMagic from the plugin list.
 - **Cursor / VS Code / Agent Skills:** `npx skills add https://genmagic.co/` or add `https://genmagic.co/api/mcp` as an HTTP MCP server.
-- **Local stdio MCP (`genmagic-mcp@1.1.0`, Official MCP Registry `co.genmagic/genmagic-mcp`):** `uvx genmagic-mcp` (PyPI) or `npx -y genmagic-mcp` (npm) with `create_batch` / `get_batch` (1-12 items pay-as-you-go, up to 100 on any monthly plan) and `estimate_only: true` dry-run pricing.
+- **Local stdio MCP (`genmagic-mcp@1.2.2`, Official MCP Registry `co.genmagic/genmagic-mcp` v1.2.3):** `uvx genmagic-mcp` (PyPI `1.2.2`) or `npx -y genmagic-mcp` (npm `1.2.2`) with `create_batch` / `get_batch` (1-12 items pay-as-you-go, up to 100 on any monthly plan), `estimate_only: true` dry-run pricing, and live `check_balance` returning signed 1-click `$100` to `$1,000` `commercial_packs`, `recommended_commercial_pack`, and `estimated_runs`.
 - **External Media Workflows (same balance):** [Batch Video & Image API](https://genmagic.co/batch-video-api), [ComfyUI nodes](https://genmagic.co/comfyui) (`comfy node install genmagic`), [n8n verified node](https://genmagic.co/n8n) (`n8n-nodes-genmagic@0.2.0` with Batch resource), [Make.com app](https://genmagic.co/make), [Dify Marketplace plugin](https://genmagic.co/dify), [Zapier](https://genmagic.co/zapier), and [HighLevel](https://genmagic.co/highlevel).
 
 ## Launching what you just built?
@@ -87,8 +87,8 @@ Run **1 to 12 clips or images per batch pay-as-you-go** (or **up to 100 items pe
   - `node scripts/live-cost-matrix.mjs` or `python3 scripts/live-cost-matrix.py`
   - Sample live rates: `xai/grok-imagine-video` ($0.075/s, 5s = $0.375), `wan/wan-3.0-i2v-fast` ($0.08/s, 5s = $0.40), `google/veo-3.1-lite` ($0.09/s with audio, 4s = $0.36), `bytedance/seedance-2.6-fast` ($0.10/s with audio, 5s = $0.50), `kuaishou/kling-4.5-preview` ($0.20/s with audio, 5s = $1.00), `recraft/remove-background` ($0.015/cutout), `google/lyria-4` ($0.15/full song).
 - **All 23 live Batch SDK, Agent & CMS packages (verified on npm & PyPI):**
-  - **npm (15):** `genmagic@0.5.0`, `genmagic-mcp@1.1.0`, `n8n-nodes-genmagic@0.2.0`, `genmagic-ai-provider@0.2.1`, `genmagic-tanstack-ai@0.2.0`, `langchain-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `claude-agent-sdk-genmagic@1.1.0`, `mastra-genmagic@1.1.0`, `llamaindex-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`, `flowise-genmagic@1.1.0`, `directus-extension-genmagic@1.1.0`, `sanity-plugin-genmagic@1.1.0`, `genmagic-pi@0.2.0`
-  - **PyPI (8):** `genmagic@0.5.1`, `genmagic-mcp@1.1.0`, `langchain-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `crewai-genmagic@1.1.0`, `pydantic-ai-genmagic@1.1.0`, `agno-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`
+  - **npm (15):** `genmagic@0.5.0`, `genmagic-mcp@1.2.2`, `n8n-nodes-genmagic@0.2.0`, `genmagic-ai-provider@0.2.1`, `genmagic-tanstack-ai@0.2.0`, `langchain-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `claude-agent-sdk-genmagic@1.1.0`, `mastra-genmagic@1.1.0`, `llamaindex-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`, `flowise-genmagic@1.1.0`, `directus-extension-genmagic@1.1.0`, `sanity-plugin-genmagic@1.1.0`, `genmagic-pi@0.2.0`
+  - **PyPI (8):** `genmagic@0.5.1`, `genmagic-mcp@1.2.2`, `langchain-genmagic@1.1.0`, `openai-agents-genmagic@1.1.0`, `crewai-genmagic@1.1.0`, `pydantic-ai-genmagic@1.1.0`, `agno-genmagic@1.1.0`, `google-adk-genmagic@1.1.0`
 - **Docs & instant API key ($0.50 free verified credit):** [genmagic.co/batch-video-api](https://genmagic.co/batch-video-api?utm_source=github&utm_medium=genmagic-plugin) | [genmagic.co/video-api-pricing](https://genmagic.co/video-api-pricing?utm_source=github&utm_medium=genmagic-plugin) | [genmagic.co/get-api-key](https://genmagic.co/get-api-key?utm_source=github&utm_medium=genmagic-plugin)
 
 
@@ -134,4 +134,4 @@ Full source code for the npm (`npx -y genmagic-mcp`) and PyPI (`uvx genmagic-mcp
 | `generate_speech`, `generate_music` | Voice-over, or a whole song with vocals (Lyria 4) |
 | `generate_text` | Text from Claude, GPT, Gemini, DeepSeek, Llama, and Qwen models |
 | `list_models` | Every model with its live price (no key needed) |
-| `check_balance` | Current prepaid balance and funding options ($5 to $1,000 packs, 12-month credit validity, instant VAT invoices) |
+| `check_balance` | Current prepaid balance, signed 1-click `$100` to `$1,000` `commercial_packs`, spend-matched `recommended_commercial_pack`, `estimated_runs`, Auto Top-Up link (up to `$500` refills with monthly caps), and 25 free team seats on one VAT/tax-ID invoice |
