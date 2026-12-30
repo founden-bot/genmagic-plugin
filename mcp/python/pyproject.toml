@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "genmagic-mcp"
+version = "1.2.2"
+description = "Video and image generation MCP server for Claude Code, Claude Desktop, Cursor and Windsurf: Seedance 2.6, Veo 3.1, Kling 4.5, Nano Banana Pro, GPT Image and more, batches included. One API key, pay per use, no subscription."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "GenMagic", email = "hello@genmagic.co" }]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "genmagic",
+  "claude",
+  "cursor",
+  "ai-video",
+  "claude-code",
+  "text-to-video",
+  "image-to-video",
+  "text-to-image",
+  "kling",
+  "nano-banana",
+  "batch",
+  "veo-3",
+  "seedance",
+  "wan-3",
+  "flux",
+  "image-generation",
+  "video-generation",
+  "uvx",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["genmagic>=0.8.0"]
+
+[project.urls]
+Homepage = "https://genmagic.co/mcp?utm_source=pypi&utm_medium=genmagic-mcp"
+Repository = "https://github.com/founden-bot/genmagic-plugin"
+"Source Code" = "https://github.com/founden-bot/genmagic-plugin/tree/main/mcp"
+"Get an API key ($0.50 free)" = "https://genmagic.co/get-api-key?utm_source=pypi&utm_medium=genmagic-mcp"
+"Pricing & Monthly Plans" = "https://genmagic.co/pricing?utm_source=pypi&utm_medium=genmagic-mcp"
+"Video prices per second" = "https://genmagic.co/video-api-pricing?utm_source=pypi&utm_medium=genmagic-mcp"
+"Batch API" = "https://genmagic.co/batch-video-api?utm_source=pypi&utm_medium=genmagic-mcp"
+"API docs" = "https://genmagic.co/developers?utm_source=pypi&utm_medium=genmagic-mcp"
+
+[project.scripts]
+genmagic-mcp = "genmagic_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["genmagic_mcp"]
