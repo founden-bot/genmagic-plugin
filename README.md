@@ -16,6 +16,10 @@ With [GenMagic connected to Claude](https://genmagic.co/claude?utm_source=github
 
 [GenMagic Shorts](shorts) turns one idea, an article or a script into a finished vertical video: filmed scenes, a narrator, captions and music, 10 to 90 seconds. Once, or one every day on a schedule, with the price of a month said first. Server: `https://genmagic.co/api/mcp/shorts`. Claude Code: `claude plugin install genmagic-shorts@genmagic-media`. The same thing for your own code: [the Shorts API](https://genmagic.co/shorts-api?utm_source=github&utm_medium=plugin&utm_campaign=shorts).
 
+## Only making songs?
+
+[GenMagic Music](music) sings a whole song from an idea or from your own lyrics, word for word, or plays an instrumental, for one price per song that your agent says first. A finished song, made here or your own, then becomes a music video of its full length: six pictures and the price are free to see before you pay. Server: `https://genmagic.co/api/mcp/music`. Claude Code: `claude plugin install genmagic-music@genmagic-media`. In OpenClaw: the skills in [clawhub](clawhub).
+
 ## Videos on a schedule
 
 A daily short, product clips every Monday, new ad versions each week. You see the price of a month before anything is saved, every run has a ceiling, and a run that fires twice is paid once.
