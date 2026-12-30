@@ -100,3 +100,10 @@ claude mcp add genmagic -e GENMAGIC_API_KEY=gm_live_YOUR_KEY -- npx -y genmagic-
 ## License
 
 MIT
+
+## Commercial Packs, Auto Top-Up & Team Sharing (v1.2.2 / Official MCP Registry v1.2.3)
+
+- **`check_balance` commercial pack sizing**: returns signed 1-click `$100`, `$250`, `$500`, and `$1,000` `commercial_packs` (valid 12 months, instant Stripe VAT/tax-ID invoices), a spend-matched `recommended_commercial_pack`, and `estimated_runs` based on recent usage.
+- **Auto Top-Up with monthly caps**: set low-balance automatic refills from `$5` up to `$500` with a hard monthly spending limit at [genmagic.co/app?topup=auto](https://genmagic.co/app?topup=auto&utm_source=github-plugin&utm_medium=mcp-readme&utm_campaign=commercial-dec30).
+- **Up to 25 free team seats on one balance**: invite engineers, editors, and producers so everyone shares one commercial credit pool with individual API keys and one VAT invoice at [genmagic.co/app/settings#team](https://genmagic.co/app/settings#team).
+- **Install latest**: `npx -y genmagic-mcp@1.2.2` (npm) or `uvx genmagic-mcp==1.2.2` (PyPI).
