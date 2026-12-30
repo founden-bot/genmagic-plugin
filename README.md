@@ -44,7 +44,7 @@ Generate **AI video** (Muse Video 2 [#1 LMArena, 1612 Elo], Wan 3.0, Seedance 2.
 
 - **Google Antigravity:** `agy mcp add -H "X-GenMagic-Client: antigravity/1.0" genmagic https://genmagic.co/api/mcp/connect`, or the ready-made [Antigravity plugin](antigravity) with five skills. Steps for the app: [genmagic.co/mcp#antigravity](https://genmagic.co/mcp#antigravity).
 - **Claude Code:** `claude plugin marketplace add https://github.com/founden-bot/genmagic-plugin.git`, then `claude plugin install genmagic@genmagic-media`.
-- **Claude.ai / Claude Desktop (60-second custom connector):** Open **Customize > Connectors > + Add > Add custom connector**, paste `https://genmagic.co/api/mcp/connect`, and click **Connect**.
+- **Claude.ai / Claude Desktop:** [Add GenMagic to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=GenMagic&connectorUrl=https%3A%2F%2Fgenmagic.co%2Fapi%2Fmcp%2Fconnect) opens the form with the name and address filled in. Check them, choose **Add**, then **Connect**. By hand: **Customize > Connectors > + Add > Add custom connector** and paste `https://genmagic.co/api/mcp/connect`.
 - **Codex:** `codex plugin marketplace add https://github.com/founden-bot/genmagic-plugin.git`, then install GenMagic from the plugin list.
 - **Cursor / VS Code / Agent Skills:** `npx skills add https://genmagic.co/` or add `https://genmagic.co/api/mcp` as an HTTP MCP server.
 - **Local stdio MCP (`genmagic-mcp@1.1.0`, Official MCP Registry `co.genmagic/genmagic-mcp`):** `uvx genmagic-mcp` (PyPI) or `npx -y genmagic-mcp` (npm) with `create_batch` / `get_batch` (1-12 items pay-as-you-go, up to 100 on any monthly plan) and `estimate_only: true` dry-run pricing.
