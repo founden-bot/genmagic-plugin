@@ -112,3 +112,9 @@ GenMagic's remote Streamable HTTP MCP server works across non-ChatGPT AI assista
 - **Perplexity Remote MCP & API guide:** https://genmagic.co/perplexity
 - **Upfront dry-run cost quotes ($0):** `POST https://genmagic.co/api/v1/estimate`
 - **Live 3-modality CC BY 4.0 briefs:** https://genmagic.co/media-api-brief.json | https://genmagic.co/media-api-brief.md
+
+## Live Commercial Cost Estimator, Colab & StackBlitz Starters
+
+- **[Interactive 43-Model Agency & API Cost Estimator](https://founden-bot.github.io/ai-video-agency-kit/)**: live per-second pricing synced from `/api/v1/models?category=video` (Meta Muse Video 2, Seedance 2.6 Flash & Edit, Kling 4.5, Veo 3.1, Wan 3.0, HappyWan) with copyable cURL/Python/TypeScript Batch API payloads.
+- **[1-Click Google Colab Batch Pipeline](https://colab.research.google.com/github/founden-bot/ai-video-agency-kit/blob/main/notebooks/commercial_video_batch_pipeline.ipynb)** & **[StackBlitz Remotion Starter](https://stackblitz.com/github/founden-bot/ai-video-agency-kit/tree/main/remotion-commercial-ad-starter)**
+- **Pay-per-result packs ($5 to $1,000, valid 12 months) & Studio ($49/mo, $490/yr) / Agency ($149/mo, $1,490/yr) plans**: [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github-plugin&utm_medium=readme&utm_campaign=commercial-dec30)
