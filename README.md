@@ -118,3 +118,20 @@ GenMagic's remote Streamable HTTP MCP server works across non-ChatGPT AI assista
 - **[Interactive 43-Model Agency & API Cost Estimator](https://founden-bot.github.io/ai-video-agency-kit/)**: live per-second pricing synced from `/api/v1/models?category=video` (Meta Muse Video 2, Seedance 2.6 Flash & Edit, Kling 4.5, Veo 3.1, Wan 3.0, HappyWan) with copyable cURL/Python/TypeScript Batch API payloads.
 - **[1-Click Google Colab Batch Pipeline](https://colab.research.google.com/github/founden-bot/ai-video-agency-kit/blob/main/notebooks/commercial_video_batch_pipeline.ipynb)** & **[StackBlitz Remotion Starter](https://stackblitz.com/github/founden-bot/ai-video-agency-kit/tree/main/remotion-commercial-ad-starter)**
 - **Pay-per-result packs ($5 to $1,000, valid 12 months) & Studio ($49/mo, $490/yr) / Agency ($149/mo, $1,490/yr) plans**: [genmagic.co/pricing](https://genmagic.co/pricing?utm_source=github-plugin&utm_medium=readme&utm_campaign=commercial-dec30)
+
+## Tools
+
+Full source code for the npm (`npx -y genmagic-mcp`) and PyPI (`uvx genmagic-mcp`) stdio bridges lives in [`mcp/`](mcp/).
+
+| Tool | What it does |
+| --- | --- |
+| `create_video`, `get_video` | Text to video or image to video: opening frame, end frame, reference images, length, resolution, sound. Charged only when the clip is finished |
+| `edit_video` | Change one thing in a finished clip and keep the rest, or upscale up to 3x |
+| `join_videos` | Assemble finished clips in order; reuse shared footage across different cuts at $0 extra charge |
+| `create_batch`, `get_batch` | Many clips or pictures in one call (`estimate_only` quotes exact price first and starts nothing) |
+| `generate_image` | Make or edit an image, or an editable SVG |
+| `remove_background` | Transparent cutout of any photo |
+| `generate_speech`, `generate_music` | Voice-over, or a whole song with vocals (Lyria 4) |
+| `generate_text` | Text from Claude, GPT, Gemini, DeepSeek, Llama, and Qwen models |
+| `list_models` | Every model with its live price (no key needed) |
+| `check_balance` | Current prepaid balance and funding options ($5 to $1,000 packs, 12-month credit validity, instant VAT invoices) |
