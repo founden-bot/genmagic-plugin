@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.genmagic/music",
+  "title": "GenMagic Music",
+  "description": "Whole songs from an idea or your lyrics, instrumentals, and music videos. Paid per song.",
+  "version": "1.0.1",
+  "websiteUrl": "https://genmagic.co/lyrics-to-song?utm_source=mcp-registry&utm_medium=listing&utm_campaign=music",
+  "repository": {
+    "url": "https://github.com/founden-bot/genmagic-plugin",
+    "source": "github",
+    "id": "1450235113",
+    "subfolder": "music"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://genmagic.co/api/mcp/music"
+    }
+  ]
+}
