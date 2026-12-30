@@ -1,0 +1,29 @@
+{
+  "name": "genmagic-images",
+  "displayName": "GenMagic Images",
+  "version": "1.0.0",
+  "description": "App art, product photos, logos and icons for the project you are working on: SVG icon sets, cut-outs with a transparent background, edits of your own photos, saved into your files. Paid per picture, no subscription, the price said first.",
+  "author": {
+    "name": "GenMagic",
+    "email": "hello@genmagic.co"
+  },
+  "homepage": "https://genmagic.co/pay-as-you-go-ai-image-generator",
+  "repository": "https://github.com/founden-bot/genmagic-plugin",
+  "license": "MIT",
+  "keywords": [
+    "images",
+    "image generator",
+    "ai images",
+    "app icon",
+    "svg",
+    "logo",
+    "product photo",
+    "remove background",
+    "transparent background",
+    "illustration",
+    "image editing",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg",
+  "mcpServers": "./mcp.json"
+}

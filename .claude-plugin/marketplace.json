@@ -24,6 +24,11 @@
       "name": "genmagic-music",
       "source": "./music",
       "description": "Whole songs from an idea or your own lyrics, sung word for word, plus instrumentals, jingles, cover art and the music video of the full song. Paid per song, the price said first."
+    },
+    {
+      "name": "genmagic-images",
+      "source": "./images",
+      "description": "App art, product photos, logos and SVG icons for the project you are working on, transparent cut-outs and edits of your own photos. Paid per picture, the price said first."
     }
   ]
 }

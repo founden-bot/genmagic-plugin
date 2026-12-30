@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "genmagic-images": {
+      "type": "http",
+      "url": "https://genmagic.co/api/mcp/images"
+    }
+  }
+}
