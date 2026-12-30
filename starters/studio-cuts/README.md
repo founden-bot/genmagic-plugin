@@ -28,6 +28,10 @@ python3 cuts.py watch --film FILM_ID
 
 **rest** quotes the four remaining shots and needs a second approval. Wait for those results before **join**, which returns a film ID for each version. Use **watch** again if a film is still processing. Store the finished videos and IDs privately.
 
+## Pick the strongest opening
+
+Save the three MP4s, then open [Blind video review](https://founden-bot.github.io/ai-video-blind-test/) and choose the files together. Watch the first three seconds of each cut before revealing the filenames. Save the review to keep the winning opening and your notes. The clips play on your device.
+
 ## Use your own list next time
 
 Copy the CSV, give every shot a different name and keep prompts in double quotes. Each `open` starts a different edit. Every `shared` row follows each opening in order. Pass `--csv your-shots.csv` at each step. This example accepts up to 100 distinct shots with one to eleven shared shots.
