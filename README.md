@@ -20,6 +20,10 @@ With [GenMagic connected to Claude](https://genmagic.co/claude?utm_source=github
 
 [GenMagic Images](images) makes the art for the project your agent is working on and saves it there: SVG icons and logos, product photos from your own photo, transparent cut-outs and share images. Your agent says the price first. Server: `https://genmagic.co/api/mcp/images`. Claude Code: `claude plugin install genmagic-images@genmagic-media`.
 
+## Only making talking avatars and voiceovers?
+
+[GenMagic Avatars](avatars) turns a portrait or presenter photo and a script into lip-synced talking avatar videos (HeyGen Avatar IV, HeyGen Avatar 6, HeyGen Video 1) plus studio voiceovers (GPT Audio, ElevenLabs, Gemini TTS), with live per-second pricing shown before anything is rendered. Server: `https://genmagic.co/api/mcp/avatars`. Claude Code: `claude plugin install genmagic-avatars@genmagic-media`. Setup and pricing: [genmagic.co/ai-avatar-mcp](https://genmagic.co/ai-avatar-mcp?utm_source=github&utm_medium=plugin&utm_campaign=avatars).
+
 ## Only making songs?
 
 [GenMagic Music](music) sings a whole song from an idea or from your own lyrics, word for word, or plays an instrumental, for one price per song that your agent says first. A finished song, made here or your own, then becomes a music video of its full length: six pictures and the price are free to see before you pay. Server: `https://genmagic.co/api/mcp/music`. Claude Code: `claude plugin install genmagic-music@genmagic-media`. In OpenClaw: the skills in [clawhub](clawhub).
