@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "genmagic-avatars": {
+      "type": "http",
+      "url": "https://genmagic.co/api/mcp/avatars"
+    }
+  }
+}
