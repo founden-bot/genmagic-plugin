@@ -22,6 +22,14 @@ GenMagic's remote OAuth 2.1 MCP server (`https://genmagic.co/api/mcp/connect` an
 
 Using **Google Gemini CLI or Google ADK** instead? See [GenMagic for Gemini CLI & Google ADK](https://genmagic.co/gemini?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124) (`pip install google-adk-genmagic`). Researching model pricing in **Perplexity**? See our [live pay-per-result model pricing guide](https://genmagic.co/perplexity?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124).
 
+### Non-ChatGPT Coding Agent Guides & Production Video API (Dec 31, 2026)
+
+- **Cline & Roo Code (`cline_mcp_settings.json`):** Drop-in Streamable HTTP setup (`https://genmagic.co/api/mcp`, `X-GenMagic-Client: cline/1.0`) + stdio fallback (`npx -y genmagic-mcp`): [GenMagic MCP for Cline & Roo Code](https://genmagic.co/cline?utm_source=github&utm_medium=readme&utm_campaign=mcp-ide-2027).
+- **Windsurf Cascade (`~/.codeium/windsurf/mcp_config.json`):** Remote `serverUrl` setup with API key or OAuth 2.1 (`X-GenMagic-Client: windsurf/1.0`): [GenMagic MCP for Windsurf](https://genmagic.co/windsurf?utm_source=github&utm_medium=readme&utm_campaign=mcp-ide-2027).
+- **Production Video API (Omni, Extend & Spend-Capped Batches):** Live per-second pricing and copy-ready TypeScript/curl for audio-guided video (`POST /api/v1/videos/omni`, `create_omni_video`), native Prepend/Continue clip extension (`POST /api/v1/videos/extend`, `extend_video`), `estimate_only`, `max_total_cents`, `Idempotency-Key`, and signed webhooks: [Production Video API](https://genmagic.co/production-video-api?utm_source=github&utm_medium=readme&utm_campaign=mcp-ide-2027).
+- **Volume Credits ($50 to $1,000) & Q1 Team Budgets:** Pre-fund $50 to $1,000 in one Stripe checkout (valid 12 months, automatic rate-limit tier unlocks up to 1,000 req/min, up to 25 free team seats, instant VAT/tax-ID invoice, optional Auto Top-Up): [Volume AI Credits & Q1 Calculator](https://genmagic.co/volume-credits?utm_source=github&utm_medium=readme&utm_campaign=mcp-ide-2027).
+
+
 
 ## Try three versions of one short film
 
