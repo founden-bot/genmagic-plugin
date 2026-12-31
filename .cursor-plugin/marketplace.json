@@ -32,6 +32,11 @@
       "name": "genmagic-images",
       "source": "./images",
       "description": "App art, product photos, logos and SVG icons for the project you are working on, transparent cut-outs and edits of your own photos. Paid per picture, the price said first."
+    },
+    {
+      "name": "genmagic-avatars",
+      "source": "./avatars",
+      "description": "AI talking avatars, spokesperson presenters, and studio voiceovers (HeyGen Avatar IV, Avatar 6, GPT Audio, ElevenLabs) from a photo and a script. Paid per finished clip, the price said first."
     }
   ]
 }
