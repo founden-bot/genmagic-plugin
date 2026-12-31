@@ -1,5 +1,28 @@
 # GenMagic Plugin & Remote MCP Server (Claude, Cursor, Codex, Gemini CLI)
 
+## New in v1.2.4 (Dec 31, 2026): Commercial Vertical MCP Workflow Tools & Focused Servers
+
+GenMagic's remote OAuth 2.1 MCP server (`https://genmagic.co/api/mcp/connect` and `https://genmagic.co/api/mcp`) now ships **33 live tools** including four single-call commercial batch workflows built for **Claude Desktop, Claude Code, Cursor, Grok Bot, Windsurf, and Codex** (zero local server required, pay-per-result from $5, no monthly subscription):
+
+| Tool | What it builds in one call | Endpoint / Docs |
+| --- | --- | --- |
+| `create_ad_variations` | Multi-hook / multi-aspect commercial ad variations across 43+ video models with upfront cost cap | [Connect in Claude](https://genmagic.co/claude?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124) |
+| `create_product_pack` | E-commerce product hero stills, lifestyle scenes, cutouts, and motion clips from one SKU brief | [MCP Hub](https://genmagic.co/mcp?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124) |
+| `create_video_series` | Multi-episode / multi-scene consistent-character video series with saved cast lookup | [Claude Code Guide](https://genmagic.co/claude-code?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124) |
+| `create_avatar_batch` | Batch HeyGen Avatar IV & Avatar 6 talking spokesperson videos with studio voiceovers | [GenMagic Avatars MCP](https://genmagic.co/ai-avatar-mcp?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124) |
+
+### Focused Remote MCP Endpoints (Smaller Tool Surface per Workflow)
+
+- **Full 33-tool OAuth connector:** `https://genmagic.co/api/mcp/connect`
+- **GenMagic Ads (23 tools):** `https://genmagic.co/api/mcp/ads`
+- **GenMagic Avatars (17 tools):** `https://genmagic.co/api/mcp/avatars`
+- **GenMagic Shorts (13 tools):** `https://genmagic.co/api/mcp/shorts`
+- **GenMagic Images (12 tools):** `https://genmagic.co/api/mcp/images`
+- **GenMagic Music (8 tools):** `https://genmagic.co/api/mcp/music`
+
+Using **Google Gemini CLI or Google ADK** instead? See [GenMagic for Gemini CLI & Google ADK](https://genmagic.co/gemini?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124) (`pip install google-adk-genmagic`). Researching model pricing in **Perplexity**? See our [live pay-per-result model pricing guide](https://genmagic.co/perplexity?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124).
+
+
 ## Try three versions of one short film
 
 [Open a notebook](https://colab.research.google.com/github/founden-bot/genmagic-plugin/blob/main/starters/studio-cuts/studio-cuts.ipynb) · [Use Python](starters/studio-cuts) · [Download the Claude skill](https://github.com/founden-bot/genmagic-plugin/releases/download/v2026.12.29-studio-cuts/genmagic-video-cuts.zip) · [Read the skill](skills/genmagic-video-cuts/SKILL.md)
