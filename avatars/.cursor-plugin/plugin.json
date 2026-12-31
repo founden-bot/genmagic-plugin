@@ -1,0 +1,29 @@
+{
+  "name": "genmagic-avatars",
+  "displayName": "GenMagic Avatars",
+  "version": "1.0.0",
+  "description": "AI talking avatars, spokesperson presenters, and studio voiceovers for onboarding, courses, and UGC videos (HeyGen Avatar 6 Turbo, Avatar IV, HeyGen Video, GPT-Audio). Pay per clip with no monthly subscription; every price is quoted first.",
+  "author": {
+    "name": "GenMagic",
+    "email": "hello@genmagic.co"
+  },
+  "homepage": "https://genmagic.co/ai-avatar-mcp",
+  "repository": "https://github.com/founden-bot/genmagic-plugin",
+  "license": "MIT",
+  "keywords": [
+    "avatars",
+    "ai avatar",
+    "talking head",
+    "talking photo",
+    "spokesperson",
+    "presenter",
+    "heygen",
+    "lip sync",
+    "voiceover",
+    "ugc",
+    "onboarding video",
+    "mcp"
+  ],
+  "logo": "assets/logo.svg",
+  "mcpServers": "./mcp.json"
+}
