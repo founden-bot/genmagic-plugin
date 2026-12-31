@@ -172,3 +172,7 @@ Full source code for the npm (`npx -y genmagic-mcp`) and PyPI (`uvx genmagic-mcp
 | `generate_text` | Text from Claude, GPT, Gemini, DeepSeek, Llama, and Qwen models |
 | `list_models` | Every model with its live price (no key needed) |
 | `check_balance` | Current prepaid balance, signed 1-click `$100` to `$1,000` `commercial_packs`, spend-matched `recommended_commercial_pack`, `estimated_runs`, Auto Top-Up link (up to `$500` refills with monthly caps), and 25 free team seats on one VAT/tax-ID invoice |
+
+### Live Assistant Hubs & Machine-Readable Pricing
+- [Claude & Claude Code](https://genmagic.co/claude) | [Gemini CLI & ADK](https://genmagic.co/gemini) | [Meta AI & Muse 2](https://genmagic.co/meta-ai) | [Perplexity MCP](https://genmagic.co/perplexity) | [Grok & xAI SDK](https://genmagic.co/grok) | [OpenCode](https://genmagic.co/opencode)
+- Live CC BY 4.0 pricing brief (<10 KB): [`/media-api-brief.json`](https://genmagic.co/media-api-brief.json) | [`/media-api-brief.md`](https://genmagic.co/media-api-brief.md)
