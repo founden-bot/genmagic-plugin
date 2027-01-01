@@ -67,8 +67,21 @@ if (opts.help) {
   process.exit(0);
 }
 
+let writeChain = Promise.resolve();
+
 function writeMessage(msg) {
-  process.stdout.write(`${JSON.stringify(msg)}\n`);
+  const payload = `${JSON.stringify(msg)}\n`;
+  writeChain = writeChain.then(
+    () =>
+      new Promise((resolve) => {
+        if (!process.stdout.write(payload)) {
+          process.stdout.once("drain", resolve);
+        } else {
+          resolve();
+        }
+      }),
+  );
+  return writeChain;
 }
 
 function jsonRpcError(id, code, message) {
@@ -166,6 +179,8 @@ if (isMain || process.argv[1]?.endsWith("genmagic-mcp")) {
 
   rl.on("close", async () => {
     await Promise.allSettled([...pending]);
-    process.exit(0);
+    await writeChain;
+    await new Promise((resolve) => process.stdout.write("", resolve));
+    process.exitCode = 0;
   });
 }
