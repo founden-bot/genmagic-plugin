@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "GenMagic MCP Plugin & 6 Remote MCP Servers (450+ Media Models)",
+  "description": "Official GenMagic MCP plugin and 6 OAuth-enabled remote MCP endpoints (genmagic, ads, avatars, shorts, images, music) with 41 tools for Claude Code, Cursor, Codex, Grok Build, and Antigravity.",
+  "folders": ["."],
+  "excludeFolders": ["node_modules", ".git"],
+  "rules": [
+    "Connect via remote MCP at https://genmagic.co/api/mcp (or vertical endpoints /api/mcp/ads, /api/mcp/avatars, /api/mcp/shorts, /api/mcp/images, /api/mcp/music) with OAuth or Bearer API key.",
+    "Discover all 6 verified server cards via https://genmagic.co/.well-known/ai-catalog.json."
+  ]
+}
