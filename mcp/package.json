@@ -1,6 +1,6 @@
 {
   "name": "genmagic-mcp",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "mcpName": "co.genmagic/genmagic-mcp",
   "description": "Video and image generation MCP server for Claude Code, Claude Desktop, Cursor, Windsurf and Codex: Seedance 2.6, Veo 3.1, Kling 4.5, Muse Video 2, Nano Banana Pro, GPT Image 2.6 and more, batches included. One API key, pay per use, no subscription.",
   "type": "module",
