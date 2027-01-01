@@ -58,8 +58,8 @@ curl -s -X POST https://genmagic.co/api/v1/batches \
 
 ## What keeps it running
 
-- **When a month costs about as much as a plan or more**, a monthly plan is the better buy: it adds more credit than it costs, for that month, and raises one batch from 12 pieces to 100. Prices: https://genmagic.co/pricing?utm_source=agent-skill&utm_medium=skill
-- **When a month costs less**, add credit once and switch on automatic refill, with a monthly limit the person chooses.
-- When the balance runs out during a batch, the pieces left wait and go on by themselves after a top-up. Nothing is lost.
+- **Pay-per-result credit packs (no subscription required):** adding credit once (from $5, valid for 12 months) immediately unlocks up to 100 items per batch. Switch on automatic refill with a monthly limit you choose so scheduled runs never stop halfway.
+- **When a month costs about as much as a plan or more**, a monthly plan adds bonus credit every month (and recent top-ups count toward month 1). Prices: https://genmagic.co/pricing?utm_source=agent-skill&utm_medium=skill
+- When the balance runs out during a batch, the pieces left wait and go on by themselves after a top-up (`get_batch` and `GET /api/v1/batches/{id}` return a signed one-click `pay_url` to resume with no sign-in). Nothing is lost.
 
 Try the numbers without an agent: https://genmagic.co/grok-bot?utm_source=agent-skill&utm_medium=skill
