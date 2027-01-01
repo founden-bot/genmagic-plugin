@@ -2,7 +2,7 @@
 
 <!-- mcp-name: co.genmagic/genmagic-mcp -->
 
-Ask Claude Code, Claude Desktop, Cursor, Windsurf, Cline, Codex or any other MCP client for a video, a picture, a song or a voice-over, and get the finished file back. This is the official MCP server of [GenMagic](https://genmagic.co/mcp?utm_source=npm&utm_medium=package&utm_campaign=genmagic-mcp): 42 video models and 68 image models (Seedance 2.6, Veo 3.1, Kling 4.5, Muse Video 2, Wan 3.0, Nano Banana Pro, GPT Image 2.6, FLUX 3.1) on **one API key and one prepaid balance, with no subscription**.
+Ask Claude Code, Claude Desktop, Cursor, Windsurf, Cline, Codex or any other MCP client for a video, a picture, a song or a voice-over, and get the finished file back. This is the official MCP server of [GenMagic](https://genmagic.co/mcp?utm_source=npm&utm_medium=package&utm_campaign=genmagic-mcp): 43 video models and 67 image models (Seedance 2.6, Veo 3.1, Kling 4.5, Muse Video 2, Wan 3.0, Nano Banana Pro, GPT Image 2.6, FLUX 3.1) on **one API key and one prepaid balance, with no subscription**.
 
 ## What it costs
 
@@ -25,9 +25,9 @@ You pay for each result. The price is known before anything is made, and a rende
 | Background removed from a photo | Remove Background (`recraft/remove-background`) | $0.015 | - |
 | Whole song with vocals | Lyria 4 (`google/lyria-4`) | $0.15 | - |
 
-Prices read from the live catalog on 2026-12-29. Today's: ask for `list_models`, or see [video prices per second](https://genmagic.co/video-api-pricing?utm_source=npm&utm_medium=package&utm_campaign=genmagic-mcp).
+Prices read from the live catalog on 2027-01-01. Today's: ask for `list_models`, or see [video prices per second](https://genmagic.co/video-api-pricing?utm_source=npm&utm_medium=package&utm_campaign=genmagic-mcp).
 
-A new account starts with $0.50 of free credit, no card needed. After that, top up from $5: topped-up credit is valid for 12 months.
+A new account starts with $0.50 of free credit, no card needed. After that, buy one-time prepaid credit packs from $5 to $1,000 (valid for 12 months, instant VAT/tax-ID invoices, optional capped Auto Top-Up) or pick a monthly/annual plan (cancel anytime).
 
 ## Set up
 
@@ -54,16 +54,7 @@ claude mcp add genmagic -e GENMAGIC_API_KEY=gm_live_YOUR_KEY -- npx -y genmagic-
 }
 ```
 
-**Nothing to install (Hosted Streamable HTTP & OAuth 2.1):**
-
-- **1-click Claude Web & Desktop:** [Add GenMagic to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=GenMagic&connectorUrl=https%3A%2F%2Fgenmagic.co%2Fapi%2Fmcp%2Fconnect) (OAuth 2.1, no key to copy).
-- **LM Studio, TypingMind, VS Code, Cursor & Grok Build:** 1-click install links and direct HTTP plugin JSONs at [genmagic.co/mcp](https://genmagic.co/mcp?utm_source=npm&utm_medium=package&utm_campaign=genmagic-mcp) and [genmagic.co/typingmind](https://genmagic.co/typingmind?utm_source=npm&utm_medium=package&utm_campaign=genmagic-mcp).
-- **Hosted endpoint:** `https://genmagic.co/api/mcp` (keyed `Authorization: Bearer gm_live_YOUR_KEY`) or `https://genmagic.co/api/mcp/connect` (OAuth sign-in).
-- **Focused single-job servers (Official MCP Registry):**
-  - Ads & product videos: `https://genmagic.co/api/mcp/ads` (`co.genmagic/ads`)
-  - Finished vertical shorts: `https://genmagic.co/api/mcp/shorts` (`co.genmagic/shorts`)
-  - Full vocal songs & music videos: `https://genmagic.co/api/mcp/music` (`co.genmagic/music`)
-  - Images, SVGs & cutouts: `https://genmagic.co/api/mcp/images` (`co.genmagic/images`)
+**Nothing to install:** the same models are on a hosted server at `https://genmagic.co/api/mcp` (Streamable HTTP). Send your key as `Authorization: Bearer gm_live_YOUR_KEY`.
 
 ## Try asking
 
@@ -93,17 +84,10 @@ claude mcp add genmagic -e GENMAGIC_API_KEY=gm_live_YOUR_KEY -- npx -y genmagic-
 
 **Do I need an account with Google, ByteDance, Kling or OpenAI?** No. One GenMagic key runs all of these models.
 
-**Can it make many videos at once?** Yes, with `create_batch`: up to 12 in one batch, or 100 on a monthly plan. If the balance runs out, the rest wait and go on by themselves after a top-up.
+**Can it make many videos at once?** Yes, with `create_batch`: up to 12 items on a free starter balance, and up to 100 items per batch on any paid credit balance (from $5 once, no monthly subscription required). Up to 8 render in parallel, failed clips cost $0 (and return cross-vendor `suggested_alternatives`), and if the balance runs out mid-batch, `get_batch` returns a signed one-click resume link (`pay_url`) plus capped Auto Top-Up so remaining clips finish automatically.
 
 **Can I use it from code instead?** Yes: `npm install genmagic`, or the REST API. See the [developer docs](https://genmagic.co/developers?utm_source=npm&utm_medium=package&utm_campaign=genmagic-mcp) and the [batch API](https://genmagic.co/batch-video-api?utm_source=npm&utm_medium=package&utm_campaign=genmagic-mcp).
 
 ## License
 
 MIT
-
-## Commercial Packs, Auto Top-Up & Team Sharing (v1.2.2 / Official MCP Registry v1.2.3)
-
-- **`check_balance` commercial pack sizing**: returns signed 1-click `$100`, `$250`, `$500`, and `$1,000` `commercial_packs` (valid 12 months, instant Stripe VAT/tax-ID invoices), a spend-matched `recommended_commercial_pack`, and `estimated_runs` based on recent usage.
-- **Auto Top-Up with monthly caps**: set low-balance automatic refills from `$5` up to `$500` with a hard monthly spending limit at [genmagic.co/app?topup=auto](https://genmagic.co/app?topup=auto&utm_source=github-plugin&utm_medium=mcp-readme&utm_campaign=commercial-dec30).
-- **Up to 25 free team seats on one balance**: invite engineers, editors, and producers so everyone shares one commercial credit pool with individual API keys and one VAT invoice at [genmagic.co/app/settings#team](https://genmagic.co/app/settings#team).
-- **Install latest**: `npx -y genmagic-mcp@1.2.2` (npm) or `uvx genmagic-mcp==1.2.2` (PyPI).
