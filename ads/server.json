@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "co.genmagic/ads",
   "title": "GenMagic Ads",
-  "description": "Finished video ads from a web address or a product photo, and many versions to test. Prices first.",
-  "version": "1.0.1",
+  "description": "Video ads from a web address or a photo, and the next ones planned from what the last ones did.",
+  "version": "1.1.0",
   "websiteUrl": "https://genmagic.co/ai-commercial-generator?utm_source=mcp-registry&utm_medium=listing&utm_campaign=ads",
   "repository": {
     "url": "https://github.com/founden-bot/genmagic-plugin",

@@ -1,8 +1,8 @@
 {
   "name": "genmagic-ads",
   "displayName": "GenMagic Ads",
-  "version": "1.0.0",
-  "description": "Video ads for a business or a product, from its web address or one photo: a finished ad with scenes, voice, music and logo, or many versions of a shot to test. Every price is shown before anything is made.",
+  "version": "1.1.0",
+  "description": "Video ads for a business or a product, from its web address or one photo: a finished ad with scenes, voice, music and logo, many versions to test, and the next ads planned from what the last ones did. Every price is shown before anything is made.",
   "author": {
     "name": "GenMagic",
     "email": "hello@genmagic.co"

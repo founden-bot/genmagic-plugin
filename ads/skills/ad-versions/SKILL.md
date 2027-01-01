@@ -1,6 +1,6 @@
 ---
 name: ad-versions
-description: "Make many versions of a video ad or product shot at once to test against each other: other openings, settings, people, shapes or products. Use when someone wants ad variants, A/B tests, creatives for every product in a catalogue, or fresh ads every week."
+description: "Make many versions of a video ad or product shot at once to test against each other: other openings, settings, people, shapes or products. Use when someone wants ad variants, A/B tests, or creatives for every product in a catalogue. When they have results of earlier ads, use next-round instead."
 ---
 
 # Many versions to test
@@ -15,4 +15,6 @@ Pictures first is cheaper: make the opening frame of each version with `generate
 
 For one longer ad with the same person in every scene, use `make_finished_video`, or `create_storyboard` and then `create_batch` when they want to direct each scene.
 
-To repeat it every week, call `plan_routine` first. It answers with what a month costs, what pays for it and the text to save as the routine.
+When these have run, use the skill `next-round`: `plan_next_ads` takes what they did and plans the next ones from it.
+
+To repeat the same kind every week, call `plan_routine` first. It answers with what a month costs, what pays for it and the text to save as the routine.

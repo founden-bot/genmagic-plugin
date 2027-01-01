@@ -22,7 +22,7 @@ https://genmagic.co/api/mcp/connect
 {"runs_per_week": 7, "items_per_run": 2, "type": "video", "model": "google/veo-3.1-lite", "aspect_ratio": "9:16", "duration": 6, "about": "one street food dish a day, close up, natural sound"}
 ```
 
-   It answers with the price of one run and of a month on this account, how long the balance lasts, what pays for it every month with a link, and the text to save as the routine.
+   For weekly ad rounds from last week's results, pass `"type": "ads"` (for example `{"runs_per_week": 1, "items_per_run": 8, "type": "ads", "about": "our stoneware coffee mug"}`); each run plans with `plan_next_ads` and waits for a yes before `make_next_ads` spends anything. It answers with the price of one run and of a month on this account, how long the balance lasts, what pays for it every month with a link, and the text to save as the routine.
 3. Tell the person the monthly price and give them the link. They pay on that page. Never enter their card.
 4. Once they agree, save the returned text as the routine, unchanged. It checks the balance first, calls `create_batch` once with `max_total_cents` set, and sends the finished links.
 5. If the app you run in cannot start work on a schedule, say so, and use B.
