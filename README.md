@@ -2,7 +2,7 @@
 
 ## New in v1.2.4 (Dec 31, 2026): Commercial Vertical MCP Workflow Tools & Focused Servers
 
-GenMagic's remote OAuth 2.1 MCP server (`https://genmagic.co/api/mcp/connect` and `https://genmagic.co/api/mcp`) now ships **33 live tools** including four single-call commercial batch workflows built for **Claude Desktop, Claude Code, Cursor, Grok Bot, Windsurf, and Codex** (zero local server required, pay-per-result from $5, no monthly subscription):
+GenMagic's remote OAuth 2.1 MCP server (`https://genmagic.co/api/mcp/connect` and `https://genmagic.co/api/mcp`) now ships **41 live tools** including four single-call commercial batch workflows built for **Claude Desktop, Claude Code, Cursor, Grok Bot, Windsurf, and Codex** (zero local server required, pay-per-result from $5, no monthly subscription):
 
 | Tool | What it builds in one call | Endpoint / Docs |
 | --- | --- | --- |
@@ -13,12 +13,21 @@ GenMagic's remote OAuth 2.1 MCP server (`https://genmagic.co/api/mcp/connect` an
 
 ### Focused Remote MCP Endpoints (Smaller Tool Surface per Workflow)
 
-- **Full 33-tool OAuth connector:** `https://genmagic.co/api/mcp/connect`
-- **GenMagic Ads (23 tools):** `https://genmagic.co/api/mcp/ads`
+- **Full 41-tool OAuth connector:** `https://genmagic.co/api/mcp/connect`
+- **GenMagic Ads (26 tools):** `https://genmagic.co/api/mcp/ads`
 - **GenMagic Avatars (17 tools):** `https://genmagic.co/api/mcp/avatars`
 - **GenMagic Shorts (13 tools):** `https://genmagic.co/api/mcp/shorts`
 - **GenMagic Images (12 tools):** `https://genmagic.co/api/mcp/images`
 - **GenMagic Music (8 tools):** `https://genmagic.co/api/mcp/music`
+
+
+### Machine-Discoverable AI Catalog & MCP Server Cards (Jan 2027)
+
+All six GenMagic hosted Streamable-HTTP MCP servers are domain-verified and discoverable via our AI Catalog (`specVersion 1.0`) and MCP Server Cards (`ext-server-card v1`):
+
+- **AI Catalog:** `https://genmagic.co/.well-known/ai-catalog.json`
+- **Flagship Server Card (`co.genmagic/genmagic-mcp`):** `https://genmagic.co/.well-known/mcp/server-card.json`
+- **Vertical Server Cards:** `ads`, `avatars`, `shorts`, `images`, `music` at `https://genmagic.co/.well-known/mcp/{vertical}/server-card.json`
 
 Using **Google Gemini CLI or Google ADK** instead? See [GenMagic for Gemini CLI & Google ADK](https://genmagic.co/gemini?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124) (`pip install google-adk-genmagic`). Researching model pricing in **Perplexity**? See our [live pay-per-result model pricing guide](https://genmagic.co/perplexity?utm_source=github&utm_medium=readme&utm_campaign=mcp-v124).
 
