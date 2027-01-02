@@ -1,0 +1,24 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "GenMagic AI Studio",
+  "Description": "Generate game-ready textures, transparent UI sprites, NPC voiceovers, music cues, and Sequencer cutscene previs clips directly into /Game/GenMagic on one pay-as-you-go API key with $0 dry-run cost quotes and hard spend caps.",
+  "Category": "Content Generation",
+  "CreatedBy": "GenMagic (O-mega Enterprise, Inc.)",
+  "CreatedByURL": "https://genmagic.co/unreal",
+  "DocsURL": "https://genmagic.co/unreal",
+  "MarketplaceURL": "",
+  "SupportURL": "https://genmagic.co/developers",
+  "EngineVersion": "5.3.0",
+  "CanContainContent": true,
+  "IsBetaVersion": false,
+  "IsExperimentalVersion": false,
+  "Installed": false,
+  "Plugins": [
+    {
+      "Name": "PythonScriptPlugin",
+      "Enabled": true
+    }
+  ]
+}
