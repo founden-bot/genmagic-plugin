@@ -36,7 +36,7 @@ Start a new session. Without `GENMAGIC_API_KEY`, Hermes does not start the `genm
 | `mcp__genmagic__remove_background` | Cut out the subject from any public image URL | Pay-per-output |
 | `mcp__genmagic__create_video` | Start an async video render (text-to-video or image-to-video) | Pay-per-output |
 | `mcp__genmagic__get_video` | Poll status and retrieve finished video URL | Free |
-| `mcp__genmagic__create_batch` | Run up to 12 items (PAYG) or 100 items (monthly plans) in one batch | Pay-per-output |
+| `mcp__genmagic__create_batch` | Run up to 100 items in one batch on any $5+ PAYG balance or monthly plan | Pay-per-output |
 | `mcp__genmagic__get_batch` | Poll batch progress and finished asset URLs | Free |
 | `mcp__genmagic__generate_speech` | Generate spoken audio / voiceover | Pay-per-output |
 | `mcp__genmagic__generate_music` | Generate an original music track | Pay-per-output |
