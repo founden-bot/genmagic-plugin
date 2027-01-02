@@ -1,0 +1,17 @@
+{
+  "projectTitle": "GenMagic for Unreal Engine 5",
+  "description": "Zero-dependency Unreal Engine 5.3-5.6 Python Editor plugin and spend-capped batch CLI for generating game textures, concept art, NPC voiceovers, music cues, and Sequencer cutscene previs clips directly into /Game/GenMagic on one pay-as-you-go GenMagic API key.",
+  "folders": [
+    "Content/Python",
+    "examples"
+  ],
+  "excludeFolders": [
+    "dist",
+    "__pycache__"
+  ],
+  "rules": [
+    "Always quote a sprint manifest with estimate_sprint_manifest() or `python3 Content/Python/genmagic_unreal.py estimate` ($0 charged) before running paid generation.",
+    "Use GENMAGIC_API_KEY from environment variables and never hardcode API keys inside Blueprints or source control.",
+    "Every asset call sends X-GenMagic-Client: unreal-editor/1.0.0 and imports directly into /Game/GenMagic/ via unreal.AssetToolsHelpers."
+  ]
+}
