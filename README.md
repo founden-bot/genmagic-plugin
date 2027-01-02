@@ -185,3 +185,11 @@ Full source code for the npm (`npx -y genmagic-mcp`) and PyPI (`uvx genmagic-mcp
 ### Live Assistant Hubs & Machine-Readable Pricing
 - [Claude & Claude Code](https://genmagic.co/claude) | [Gemini CLI & ADK](https://genmagic.co/gemini) | [Meta AI & Muse 2](https://genmagic.co/meta-ai) | [Perplexity MCP](https://genmagic.co/perplexity) | [Grok & xAI SDK](https://genmagic.co/grok) | [OpenCode](https://genmagic.co/opencode)
 - Live CC BY 4.0 pricing brief (<10 KB): [`/media-api-brief.json`](https://genmagic.co/media-api-brief.json) | [`/media-api-brief.md`](https://genmagic.co/media-api-brief.md)
+
+## Unreal Engine 5 Plugin (`plugins/unreal-engine-5/`)
+
+Generate seamless 2K PBR textures, concept art, NPC dialogue voiceovers, Lyria 4 soundtrack loops, and Sequencer cutscene previs clips straight into `/Game/GenMagic/` inside Unreal Engine 5.3-5.6 (pure Python 3 stdlib, zero C++ build, MIT licensed):
+
+- **$0 dry-run sprint manifest quoting & hard USD budget caps:** `python3 plugins/unreal-engine-5/Content/Python/genmagic_unreal.py estimate plugins/unreal-engine-5/examples/game-art-sprint-manifest.json --max-usd 5.00`
+- **Direct UE5 plugin zip & live studio pricing:** [genmagic.co/unreal](https://genmagic.co/unreal?utm_source=github&utm_medium=repo&utm_campaign=genmagic-unreal)
+- **Full source & tests:** [`plugins/unreal-engine-5/`](./plugins/unreal-engine-5/)
