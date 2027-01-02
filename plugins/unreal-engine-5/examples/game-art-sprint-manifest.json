@@ -1,0 +1,49 @@
+{
+  "sprint": "Ruined Courtyard Vertical Slice",
+  "max_cost_usd": 5.0,
+  "assets": [
+    {
+      "name": "T_Courtyard_Cobblestone_Albedo",
+      "kind": "texture",
+      "model": "google/gemini-nano-banana-3",
+      "aspect_ratio": "1:1",
+      "prompt": "Seamless top-down PBR albedo texture of weathered medieval mossy cobblestone courtyard tiles, flat overcast diffuse lighting, no harsh shadows, game-ready 2K texture",
+      "destination": "/Game/GenMagic/Textures/Environment"
+    },
+    {
+      "name": "T_Ancient_Bronze_Door_Concept",
+      "kind": "image",
+      "model": "meta/muse-image-2",
+      "aspect_ratio": "16:9",
+      "prompt": "Production concept art of a towering weathered bronze temple door with carved geometric relief, moody fog, Unreal Engine 5 architectural scale reference",
+      "destination": "/Game/GenMagic/ConceptArt"
+    },
+    {
+      "name": "VO_Blacksmith_Greeting_01",
+      "kind": "speech",
+      "model": "openai/gpt-audio-mini",
+      "voice": "onyx",
+      "prompt": "Keep your blade dry, traveler. The mist past the north gate turns iron to rust before sundown.",
+      "destination": "/Game/GenMagic/Audio/Dialogue"
+    },
+    {
+      "name": "MUS_Courtyard_Exploration_Loop",
+      "kind": "music",
+      "model": "google/lyria-4",
+      "instrumental": true,
+      "prompt": "Atmospheric dark fantasy ambient exploration score, solo cello and muted harp over soft wind pads, 74 bpm, seamless loop feel",
+      "destination": "/Game/GenMagic/Audio/Music"
+    },
+    {
+      "name": "SEQ_Gate_Reveal_Previs_01",
+      "kind": "video",
+      "model": "meta/muse-video-2",
+      "duration": 5,
+      "resolution": "720p",
+      "aspect_ratio": "16:9",
+      "generate_audio": false,
+      "prompt": "Slow dolly-in cinematic camera reveal of a misty ancient stone courtyard gate opening as amber torchlight flickers along wet cobblestones",
+      "destination": "/Game/GenMagic/Cinematics"
+    }
+  ]
+}
